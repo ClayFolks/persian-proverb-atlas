@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Persian Proverb Atlas",
+    "slug": "persian-proverb-atlas",
+    "version": "1.0.0",
+    "description": "Interactive Persian proverbs explorer with Farsi script, transliteration, literal vs. real meaning, and English equivalents. Made by Farbod Yekta.",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1b2a6b"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.clayfolks.persianproverbatlas"
+    },
+    "android": {
+      "package": "com.clayfolks.persianproverbatlas",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#1b2a6b"
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

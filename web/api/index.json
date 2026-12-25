@@ -1,0 +1,32 @@
+{
+  "name": "Persian Proverb Atlas static API",
+  "description": "Read-only JSON endpoints served as static files, so the API works on GitHub Pages without a server.",
+  "count": 65,
+  "endpoints": [
+    {
+      "path": "api/proverbs.json",
+      "live": "GET /api/proverbs",
+      "description": "All proverbs"
+    },
+    {
+      "path": "api/themes.json",
+      "live": "GET /api/themes",
+      "description": "Themes with proverb counts"
+    },
+    {
+      "path": "api/daily.json",
+      "live": "GET /api/daily",
+      "description": "Proverb of the day (snapshot; the live API accepts ?date=YYYY-MM-DD)"
+    },
+    {
+      "path": "api/random.json",
+      "live": "GET /api/proverbs/random",
+      "description": "One proverb (fixed sample in the static snapshot)"
+    },
+    {
+      "path": "api/proverbs/{id}.json",
+      "live": "GET /api/proverbs/:id",
+      "description": "One proverb by id, e.g. api/proverbs/ghatre-ghatre.json"
+    }
+  ]
+}

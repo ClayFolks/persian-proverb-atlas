@@ -1,0 +1,19 @@
+{
+  "id": "gorbe-dastash-be-gusht",
+  "fa": "گربه دستش به گوشت نمی‌رسد، می‌گوید بو می‌دهد",
+  "transliteration": "gorbe dastash be gusht nemiresad, miguyad bu midahad",
+  "literal": "The cat can't reach the meat, so it says it smells bad.",
+  "meaning": "People belittle what they cannot have.",
+  "englishEquivalent": "Sour grapes.",
+  "example": {
+    "fa": "وقتی قبول نشد گفت امتحان مسخره بود؛ گربه دستش به گوشت نمی‌رسد، می‌گوید بو می‌دهد.",
+    "en": "When he wasn't accepted he said the exam was silly; sour grapes."
+  },
+  "themes": [
+    "humor",
+    "appearances",
+    "wisdom"
+  ],
+  "source": "Folk saying",
+  "note": "Echoes the old fable of the fox and the grapes."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "ta-tanur-garm-ast",
+  "fa": "تا تنور گرم است، نان را بچسبان",
+  "transliteration": "tā tanur garm ast, nān rā bechasbān",
+  "literal": "While the oven is hot, stick the bread on.",
+  "meaning": "Take advantage of an opportunity while it lasts.",
+  "englishEquivalent": "Strike while the iron is hot.",
+  "example": {
+    "fa": "حالا که پیشنهاد داده‌اند قبول کن؛ تا تنور گرم است، نان را بچسبان.",
+    "en": "Accept now while they're offering; strike while the iron is hot."
+  },
+  "themes": [
+    "effort",
+    "caution",
+    "everyday-life"
+  ],
+  "source": "Folk saying",
+  "note": "In a clay tandoor, flatbread is slapped onto the hot inner wall and bakes in moments."
+}

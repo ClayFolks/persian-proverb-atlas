@@ -1,0 +1,22 @@
+{
+  "proverb": {
+    "id": "sabr-talkh-ast",
+    "fa": "صبر تلخ است ولیکن بر شیرین دارد",
+    "transliteration": "sabr talkh ast valikan bar-e shirin dārad",
+    "literal": "Patience is bitter, but it bears sweet fruit.",
+    "meaning": "Being patient is hard, but it leads to good results.",
+    "englishEquivalent": "Patience is bitter, but its fruit is sweet.",
+    "example": {
+      "fa": "کمی دیگر تحمل کن؛ صبر تلخ است ولیکن بر شیرین دارد.",
+      "en": "Bear it a little longer; patience is bitter, but its fruit is sweet."
+    },
+    "themes": [
+      "patience",
+      "hope",
+      "wisdom"
+    ],
+    "source": "Classical verse",
+    "note": "The word sabr also names the bitter aloe plant, which adds a second layer to the image of bitterness."
+  },
+  "note": "Static sample. The live API returns a different random proverb on each request."
+}

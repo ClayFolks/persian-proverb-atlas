@@ -1,0 +1,19 @@
+{
+  "id": "bar-e-kaj",
+  "fa": "بار کج به منزل نمی‌رسد",
+  "transliteration": "bār-e kaj be manzel nemiresad",
+  "literal": "A crooked load does not reach its destination.",
+  "meaning": "Dishonest or unfair ways do not lead to lasting success.",
+  "englishEquivalent": "Honesty is the best policy.",
+  "example": {
+    "fa": "با تقلب جلو نمی‌روی؛ بار کج به منزل نمی‌رسد.",
+    "en": "You won't get ahead by cheating; a crooked load never reaches home."
+  },
+  "themes": [
+    "honesty",
+    "wisdom",
+    "effort"
+  ],
+  "source": "Folk saying",
+  "note": "A load tied unevenly on a pack animal slips and falls before the journey ends."
+}

@@ -1,0 +1,21 @@
+{
+  "name": "persian-proverb-atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive Persian proverbs explorer with Farsi script, transliteration, literal vs. real meaning, and English equivalents.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clayfolks.github.io/persian-proverb-atlas/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ClayFolks/persian-proverb-atlas.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node api/server.js",
+    "sync": "node scripts/sync-data.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  }
+}

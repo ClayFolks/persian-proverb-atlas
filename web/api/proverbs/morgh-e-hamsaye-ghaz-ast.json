@@ -1,0 +1,19 @@
+{
+  "id": "morgh-e-hamsaye-ghaz-ast",
+  "fa": "مرغ همسایه غاز است",
+  "transliteration": "morgh-e hamsāye ghāz ast",
+  "literal": "The neighbor's chicken is a goose.",
+  "meaning": "Other people's things always seem better than our own.",
+  "englishEquivalent": "The grass is always greener on the other side.",
+  "example": {
+    "fa": "فکر می‌کند کار دوستش بهتر است؛ مرغ همسایه غاز است.",
+    "en": "He thinks his friend's job is better; the grass is always greener."
+  },
+  "themes": [
+    "appearances",
+    "humor",
+    "everyday-life"
+  ],
+  "source": "Folk saying",
+  "note": "A goose is larger and more prized than a chicken, so the neighbor's bird seems grander."
+}

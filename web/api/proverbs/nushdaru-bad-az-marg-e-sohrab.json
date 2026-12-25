@@ -1,0 +1,19 @@
+{
+  "id": "nushdaru-bad-az-marg-e-sohrab",
+  "fa": "نوشدارو بعد از مرگ سهراب",
+  "transliteration": "nushdāru ba'd az marg-e Sohrāb",
+  "literal": "The elixir after Sohrab's death.",
+  "meaning": "Help or a remedy that arrives too late to be of any use.",
+  "englishEquivalent": "Too little, too late.",
+  "example": {
+    "fa": "وقتی کار تمام شد کمک فرستادند؛ نوشدارو بعد از مرگ سهراب.",
+    "en": "They sent help when it was all over; too little, too late."
+  },
+  "themes": [
+    "wisdom",
+    "caution",
+    "everyday-life"
+  ],
+  "source": "Ferdowsi, Shahnameh",
+  "note": "In the Shahnameh, the hero Rostam unknowingly mortally wounds his son Sohrab; the healing elixir arrives only after Sohrab has died."
+}

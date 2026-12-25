@@ -1,0 +1,18 @@
+{
+  "id": "dar-naomidi-basi-omid",
+  "fa": "در ناامیدی بسی امید است، پایان شب سیه سپید است",
+  "transliteration": "dar nā-omidi basi omid ast, pāyān-e shab-e siah sepid ast",
+  "literal": "In hopelessness there is much hope; the end of the black night is white.",
+  "meaning": "Even in the darkest moment, better times can be close.",
+  "englishEquivalent": "The darkest hour is just before the dawn.",
+  "example": {
+    "fa": "ناامید نشو؛ در ناامیدی بسی امید است، پایان شب سیه سپید است.",
+    "en": "Don't lose hope; the end of the black night is white."
+  },
+  "themes": [
+    "hope",
+    "patience"
+  ],
+  "source": "Classical verse, Nezami Ganjavi",
+  "note": "From Nezami's romance Khosrow and Shirin (12th century)."
+}

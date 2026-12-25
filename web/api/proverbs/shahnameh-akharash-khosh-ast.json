@@ -1,0 +1,19 @@
+{
+  "id": "shahnameh-akharash-khosh-ast",
+  "fa": "شاهنامه آخرش خوش است",
+  "transliteration": "shāhnāme ākharash khosh ast",
+  "literal": "The Shahnameh is pleasant at its end.",
+  "meaning": "Don't judge a situation before it is finished; the ending may turn out well. Also said when someone tells a long story.",
+  "englishEquivalent": "It's not over till it's over. / All's well that ends well.",
+  "example": {
+    "fa": "صبر کن ببینیم چه می‌شود؛ شاهنامه آخرش خوش است.",
+    "en": "Let's wait and see what happens; it's not over till it's over."
+  },
+  "themes": [
+    "patience",
+    "hope",
+    "humor"
+  ],
+  "source": "Folk saying",
+  "note": "Refers to Ferdowsi's Shahnameh (Book of Kings), the great Persian epic, which storytellers recited over many nights."
+}
