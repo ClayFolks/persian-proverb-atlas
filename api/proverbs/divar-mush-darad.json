@@ -1,0 +1,18 @@
+{
+  "id": "divar-mush-darad",
+  "fa": "دیوار موش دارد، موش هم گوش دارد",
+  "transliteration": "divār mush dārad, mush ham gush dārad",
+  "literal": "The wall has a mouse, and the mouse has ears.",
+  "meaning": "Be careful what you say, because someone may be listening.",
+  "englishEquivalent": "Walls have ears.",
+  "example": {
+    "fa": "آهسته حرف بزن؛ دیوار موش دارد، موش هم گوش دارد.",
+    "en": "Speak quietly; walls have ears."
+  },
+  "themes": [
+    "speech",
+    "caution"
+  ],
+  "source": "Folk saying",
+  "note": "The chain of wall, mouse, and ear gives the saying a playful rhythm."
+}

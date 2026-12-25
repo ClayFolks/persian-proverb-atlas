@@ -1,0 +1,77 @@
+{
+  "count": 12,
+  "themes": [
+    {
+      "id": "wisdom",
+      "name": "Wisdom",
+      "fa": "خرد",
+      "description": "Good judgment, foresight, and knowing when to speak or act."
+    },
+    {
+      "id": "patience",
+      "name": "Patience",
+      "fa": "صبر",
+      "description": "Waiting, endurance, and trusting that time changes things."
+    },
+    {
+      "id": "effort",
+      "name": "Effort",
+      "fa": "کوشش",
+      "description": "Hard work, persistence, and small steps that add up."
+    },
+    {
+      "id": "friendship",
+      "name": "Friendship",
+      "fa": "دوستی",
+      "description": "Companions, loyalty, and the company we keep."
+    },
+    {
+      "id": "caution",
+      "name": "Caution",
+      "fa": "احتیاط",
+      "description": "Looking before leaping and guarding against risk."
+    },
+    {
+      "id": "humility",
+      "name": "Humility",
+      "fa": "فروتنی",
+      "description": "Modesty, self-awareness, and not showing off."
+    },
+    {
+      "id": "humor",
+      "name": "Humor",
+      "fa": "طنز",
+      "description": "Witty, teasing sayings about human quirks."
+    },
+    {
+      "id": "everyday-life",
+      "name": "Everyday Life",
+      "fa": "زندگی روزمره",
+      "description": "Household, money, work, and daily habits."
+    },
+    {
+      "id": "honesty",
+      "name": "Honesty",
+      "fa": "راستی",
+      "description": "Truthfulness, fair dealing, and keeping one's word."
+    },
+    {
+      "id": "hope",
+      "name": "Hope",
+      "fa": "امید",
+      "description": "Optimism through hard times."
+    },
+    {
+      "id": "speech",
+      "name": "Speech",
+      "fa": "سخن",
+      "description": "The power and danger of words and rumors."
+    },
+    {
+      "id": "appearances",
+      "name": "Appearances",
+      "fa": "ظاهر",
+      "description": "Judging by looks and how things seem versus what they are."
+    }
+  ]
+}

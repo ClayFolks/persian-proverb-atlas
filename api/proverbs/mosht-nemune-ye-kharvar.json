@@ -1,0 +1,18 @@
+{
+  "id": "mosht-nemune-ye-kharvar",
+  "fa": "مشت نمونهٔ خروار است",
+  "transliteration": "mosht nemune-ye kharvār ast",
+  "literal": "A handful is a sample of a donkey-load.",
+  "meaning": "A small sample shows what the whole is like.",
+  "englishEquivalent": "A straw shows which way the wind blows.",
+  "example": {
+    "fa": "از همین یک کارش می‌شود فهمید؛ مشت نمونهٔ خروار است.",
+    "en": "You can tell from this one piece of work; a handful shows the load."
+  },
+  "themes": [
+    "wisdom",
+    "appearances"
+  ],
+  "source": "Folk saying",
+  "note": "A kharvār was a load a donkey could carry, a traditional measure of bulk goods."
+}

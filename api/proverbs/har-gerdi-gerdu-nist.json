@@ -1,0 +1,19 @@
+{
+  "id": "har-gerdi-gerdu-nist",
+  "fa": "هر گردی گردو نیست",
+  "transliteration": "har gerdi gerdu nist",
+  "literal": "Not everything round is a walnut.",
+  "meaning": "Things that look alike are not necessarily the same; appearances can deceive.",
+  "englishEquivalent": "All that glitters is not gold.",
+  "example": {
+    "fa": "ظاهرش خوب است، ولی هر گردی گردو نیست.",
+    "en": "It looks good, but not everything round is a walnut."
+  },
+  "themes": [
+    "appearances",
+    "caution",
+    "wisdom"
+  ],
+  "source": "Folk saying",
+  "note": "The rhyme of gerd (round) and gerdu (walnut) makes it memorable."
+}
