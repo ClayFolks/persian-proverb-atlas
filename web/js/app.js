@@ -28,6 +28,17 @@ const state = {
 
 const view = document.getElementById("view");
 
+/* ---------------- ClayFolks Pro gate ---------------- */
+const FREE_COUNT = 16; // ~25% of the 65-proverb atlas stays free
+let pro = null;
+function isPro() { return Boolean(pro && pro.isUnlocked()); }
+function needPro(name) { return pro ? pro.requirePro(name) : false; }
+function freeIds() { return new Set(state.proverbs.slice(0, FREE_COUNT).map((p) => p.id)); }
+function isLockedProverb(p) { return !isPro() && !freeIds().has(p.id); }
+function lockPanel(title, text) {
+  return window.ClayFolksGate ? window.ClayFolksGate.panel(title, text) : "";
+}
+
 /* ---------------- storage ---------------- */
 function loadJSON(key, fallback) {
   try {
@@ -155,13 +166,13 @@ function cardHTML(p, opts) {
       '<div class="side real"><span class="k">Real meaning</span><p>' + esc(p.meaning) + "</p></div>" +
     "</div>" +
     '<div class="equiv"><span class="arrow">≈</span><span><span class="muted">English:</span> <b>' + esc(p.englishEquivalent) + "</b></span></div>" +
-    '<div class="details"' + (o.open ? "" : " hidden") + ">" +
+    '<div class="details"' + (o.open && isPro() ? "" : " hidden") + ">" +
       (p.example ? '<div class="example"><p class="fa" lang="fa" dir="rtl">' + esc(p.example.fa) + '</p><p class="muted">' + esc(p.example.en) + "</p></div>" : "") +
       (p.note ? '<p class="note">' + esc(p.note) + "</p>" : "") +
       '<span class="source-tag">Source: ' + esc(p.source) + "</span>" +
     "</div>" +
     '<div class="card-actions">' +
-      '<button class="btn small" type="button" data-action="details" aria-expanded="' + (o.open ? "true" : "false") + '">' + (o.open ? "Hide details" : "Example & notes") + "</button>" +
+      '<button class="btn small" type="button" data-action="details" aria-expanded="' + (o.open && isPro() ? "true" : "false") + '">' + (o.open && isPro() ? "Hide details" : "Example & notes") + (isPro() ? "" : " " + (window.ClayFolksGate ? window.ClayFolksGate.pill : "🔒 Pro")) + "</button>" +
       '<button class="btn small" type="button" data-action="copy">Copy</button>' +
     "</div>" +
     '<div class="tags">' + p.themes.map((t) => '<button class="tag" type="button" data-action="theme" data-theme="' + esc(t) + '">' + esc(themeName(t)) + "</button>").join("") + "</div>" +
@@ -183,6 +194,7 @@ function bindCards(root) {
       btn.setAttribute("aria-pressed", String(on));
       if (btn.dataset.rerender) render();
     } else if (action === "details" && card) {
+      if (!isPro()) { needPro("Examples, usage notes and sources"); return; }
       const d = card.querySelector(".details");
       d.hidden = !d.hidden;
       btn.textContent = d.hidden ? "Example & notes" : "Hide details";
@@ -247,8 +259,9 @@ function renderToday() {
     if (a === "copy") copyText(proverbText(hero));
     if (a === "share") shareProverb(hero);
     if (a === "random") {
-      let pick = core.randomProverb(state.proverbs);
-      if (state.proverbs.length > 1) while (pick.id === hero.id) pick = core.randomProverb(state.proverbs);
+      const pool = isPro() ? state.proverbs : state.proverbs.slice(0, FREE_COUNT);
+      let pick = core.randomProverb(pool);
+      if (pool.length > 1) while (pick.id === hero.id) pick = core.randomProverb(pool);
       state.heroId = pick.id;
       renderToday();
     }
@@ -287,10 +300,13 @@ function renderExplore() {
   const paint = () => {
     let list = core.filterProverbs(state.proverbs, { q: state.query, theme: state.theme });
     if (order) list = list.slice().sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    view.querySelector("#result-count").textContent = list.length + (list.length === 1 ? " proverb" : " proverbs") + (state.theme !== "all" ? " in " + themeName(state.theme) : "");
-    results.innerHTML = list.length
+    const lockedCount = list.filter((p) => isLockedProverb(p)).length;
+    if (!isPro()) list = list.filter((p) => !isLockedProverb(p));
+    view.querySelector("#result-count").textContent = list.length + (list.length === 1 ? " proverb" : " proverbs") + (state.theme !== "all" ? " in " + themeName(state.theme) : "") + (lockedCount ? " · " + lockedCount + " more in Pro" : "");
+    results.innerHTML = (list.length
       ? list.map((p) => cardHTML(p, { open: state.showAll })).join("")
-      : '<div class="empty" style="grid-column:1/-1">No proverbs match. Try another word or theme.</div>';
+      : '<div class="empty" style="grid-column:1/-1">No free proverbs match. ' + (lockedCount ? "More matches are in the Pro atlas." : "Try another word or theme.") + "</div>") +
+      (lockedCount ? '<div style="grid-column:1/-1">' + lockPanel(lockedCount + " more proverbs in the full atlas", "Unlock Pro to browse, search and study all " + state.proverbs.length + " Persian proverbs and idioms.") + "</div>" : "");
   };
   paint();
 
@@ -302,11 +318,15 @@ function renderExplore() {
     view.querySelectorAll(".chips .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.theme === state.theme)));
     paint();
   });
-  view.querySelectorAll("[data-layout]").forEach((b) => b.addEventListener("click", () => {
+  view.querySelectorAll("[data-layout]").forEach((b) => {
+    if (b.dataset.layout === "details" && !isPro() && window.ClayFolksGate) b.insertAdjacentHTML("beforeend", " " + window.ClayFolksGate.pill);
+    b.addEventListener("click", () => {
+    if (b.dataset.layout === "details" && !isPro()) { needPro("The \"With details\" layout"); return; }
     state.showAll = b.dataset.layout === "details";
     view.querySelectorAll("[data-layout]").forEach((c) => c.setAttribute("aria-pressed", String((c.dataset.layout === "details") === state.showAll)));
     paint();
-  }));
+    });
+  });
   view.querySelector("#shuffle").addEventListener("click", () => {
     order = state.proverbs.map((p) => p.id).sort(() => Math.random() - 0.5);
     paint();
@@ -318,9 +338,11 @@ function renderExplore() {
 const QUIZ_LENGTH = 10;
 
 function startQuiz(mode) {
+  if (mode === "english" && !isPro()) { needPro("Match the English proverb quiz"); return; }
+  const pool = isPro() ? state.proverbs : state.proverbs.slice(0, FREE_COUNT);
   state.quiz = {
     mode,
-    questions: core.buildQuiz(state.proverbs, { count: QUIZ_LENGTH, mode, seed: String(Date.now()) + Math.random() }),
+    questions: core.buildQuiz(pool, { count: QUIZ_LENGTH, mode, seed: String(Date.now()) + Math.random() }),
     index: 0,
     score: 0,
     streak: 0,
@@ -343,6 +365,10 @@ function renderQuiz() {
           '<div class="card"><h3>Match the English proverb</h3><p class="muted">Choose the closest English proverb.</p><p>Best: <b>' + (best.english || 0) + " / " + QUIZ_LENGTH + '</b></p><button class="btn primary" type="button" data-start="english">Start</button></div>' +
         "</div>" +
       "</div>";
+    if (!isPro()) {
+      const eb = view.querySelector('[data-start="english"]');
+      if (eb && window.ClayFolksGate) eb.insertAdjacentHTML("beforebegin", window.ClayFolksGate.pill + " ");
+    }
     view.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => startQuiz(b.dataset.start)));
     return;
   }
@@ -433,7 +459,9 @@ function renderSaved() {
     });
     bindCards(grid);
   }
+  if (!isPro() && window.ClayFolksGate) view.querySelector("#export").insertAdjacentHTML("beforeend", " " + window.ClayFolksGate.pill);
   view.querySelector("#export").addEventListener("click", () => {
+    if (!isPro()) { needPro("Export favorites"); return; }
     download("persian-proverb-atlas-favorites.json", { exported: new Date().toISOString(), count: list.length, favorites: list });
     toast("Favorites exported");
   });
@@ -458,6 +486,11 @@ const API_ENDPOINTS = [
 ];
 
 function renderApi() {
+  if (!isPro()) {
+    view.innerHTML = '<p class="eyebrow">REST API explorer</p><h1>Browse the JSON</h1>' +
+      lockPanel("REST API Explorer", "Try every JSON endpoint, inspect responses, timings and payload sizes, and copy results with Pro.");
+    return;
+  }
   view.innerHTML =
     '<p class="eyebrow">REST API explorer</p><h1>Browse the JSON</h1>' +
     '<p class="muted">The dataset is published as read-only RESTful JSON. On GitHub Pages the static files under <code>api/</code> answer directly; when the Node server (<code>npm start</code>) is running, the live endpoints add search, filters, random picks and quizzes.</p>' +
@@ -533,6 +566,7 @@ function route() {
 
 function render() {
   const r = route();
+  document.querySelectorAll('.nav a[data-nav="api"]').forEach((a) => window.ClayFolksGate && window.ClayFolksGate.markTab(a, !isPro()));
   document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === r));
   if (r === "today") renderToday();
   else if (r === "explore") renderExplore();
@@ -560,6 +594,19 @@ function initTheme() {
 
 async function main() {
   initTheme();
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    pro = window.ClayFolksPro.init({
+      app: cfg.slug,
+      buyBundleUrl: cfg.buyBundleUrl,
+      buyAllUrl: cfg.buyAllUrl,
+      mount: ".top-actions",
+      freeLabel: "Free Mode",
+      onChange: () => { if (state.proverbs.length) render(); },
+    });
+    const slot = pro.badge;
+    if (slot && slot.parentNode) slot.parentNode.insertBefore(slot, slot.parentNode.firstChild);
+  }
   try {
     await loadData();
   } catch (e) {
