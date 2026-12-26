@@ -1,56 +1,60 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <!-- Made by Farbod Yekta. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Persian Proverb Atlas</title>
-  <meta name="description" content="Explore Persian proverbs and idioms with Farsi script, transliteration, literal and real meanings, and English equivalents.">
-  <meta name="theme-color" content="#1b2a6b">
+  <title>Persian Proverb Atlas · Bilingual Persian Proverb &amp; Literary Reference Studio</title>
+  <meta name="description" content="Bilingual reference studio for Persian proverbs, classical verse and everyday idioms with transliteration, literal and idiomatic English, usage notes, collections and flashcards.">
+  <meta name="theme-color" content="#0f141b">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip" href="#view">Skip to content</a>
-  <div class="pattern" aria-hidden="true"></div>
-
+  <a class="skip" href="#main">Skip to content</a>
   <header class="topbar">
-    <a class="brand" href="#/today">
-      <img src="icons/icon.svg" alt="" width="38" height="38">
-      <span class="brand-text">Persian Proverb <em>Atlas</em><small lang="fa" dir="rtl">اطلس ضرب‌المثل‌های فارسی</small></span>
+    <a class="brand" href="#reference">
+      <img src="icons/icon.svg" alt="" width="26" height="26">
+      <span class="brand-text"><strong>Persian Proverb Atlas</strong><small>Bilingual Proverb &amp; Literary Reference Studio · <span lang="fa" dir="rtl">اطلس ضرب‌المثل‌های فارسی</span></small></span>
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#/today" data-nav="today">Today</a>
-      <a href="#/explore" data-nav="explore">Explore</a>
-      <a href="#/quiz" data-nav="quiz">Quiz</a>
-      <a href="#/saved" data-nav="saved">Saved <span id="saved-count" class="pill" hidden>0</span></a>
-      <a href="#/api" data-nav="api">API</a>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button class="tab" role="tab" data-view="reference" aria-selected="true">Reference</button>
+      <button class="tab" role="tab" data-view="browse" aria-selected="false">Index</button>
+      <button class="tab" role="tab" data-view="collections" aria-selected="false">Collections</button>
+      <button class="tab" role="tab" data-view="flashcards" aria-selected="false">Flashcards</button>
+      <button class="tab" role="tab" data-view="export" aria-selected="false">Export</button>
     </nav>
     <div class="top-actions">
-      <span id="source-badge" class="source-badge" title="Where the data comes from"></span>
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light and dark mode" title="Toggle light / dark">◐</button>
+      <button id="help-btn" class="small hide-mobile" type="button" title="Keyboard shortcuts (?)">?</button>
+      <button id="theme-toggle" class="small" type="button" aria-label="Toggle light and dark mode">Light</button>
+      <span id="pro-slot" class="pro-slot"></span>
     </div>
   </header>
-
-  <main id="view" tabindex="-1">
-    <p class="loading">Opening the atlas…</p>
-  </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <footer class="footer">
-    <span>Persian folk sayings and classical verse, with literal and idiomatic English.</span>
-    <span class="footer-links">
-      <a href="https://github.com/ClayFolks/persian-proverb-atlas">Source on GitHub</a>
-      <span>Copyright (c) 2026 ClayFolks</span>
-    </span>
+  <main class="workspace" id="main" tabindex="-1"><div class="view"><p class="muted">Loading the reference…</p></div></main>
+  <footer class="statusbar">
+    <span id="status-left">Loading…</span>
+    <span class="spacer"></span>
+    <span class="keys"><span><kbd>/</kbd> search</span><span><kbd>1</kbd>–<kbd>5</kbd> views</span><span><kbd>J</kbd>/<kbd>K</kbd> next/previous</span><span><kbd>?</kbd> shortcuts</span></span>
+    <span>Copyright (c) 2026 ClayFolks</span>
   </footer>
-
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog class="help" id="help">
+    <header><h2>Keyboard shortcuts</h2><button class="small" type="button" data-close>Close</button></header>
+    <div class="body"><table>
+      <tr><td><kbd>1</kbd> … <kbd>5</kbd></td><td>Switch views</td></tr>
+      <tr><td><kbd>/</kbd></td><td>Focus search (Persian, transliteration or English)</td></tr>
+      <tr><td><kbd>J</kbd> / <kbd>K</kbd></td><td>Next / previous entry</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Bookmark the current entry</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Reveal the flashcard</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Toggle light / dark mode</td></tr>
+      <tr><td><kbd>?</kbd></td><td>Show this list</td></tr>
+    </table></div>
+  </dialog>
   <script src="js/license-core.js"></script>
   <script src="js/pro-gate.js"></script>
   <script type="module" src="js/app.js"></script>
