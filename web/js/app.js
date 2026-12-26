@@ -1,627 +1,355 @@
 // Made by Farbod Yekta.
-/**
- * Persian Proverb Atlas web app.
- * Hash-routed views: today, explore, quiz, saved, api.
- * Data comes from the live REST API when the Node server is running, and from
- * the static JSON files (data/ and api/) on GitHub Pages.
- */
+// Persian Proverb Atlas — Bilingual Persian Proverb & Literary Reference Studio.
 import * as core from "./core.js";
+import * as R from "./reference.js";
 
-const STORE = {
-  favs: "ppa.favorites",
-  theme: "ppa.theme",
-  best: "ppa.quizBest",
-};
+const VIEWS = ["reference", "browse", "collections", "flashcards", "export"];
+const LS = { theme: "ppa_theme", collections: "ppa_collections_v1", cards: "ppa_flashcards_v1", notes: "ppa_notes_v1" };
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fa = (s, cls = "") => '<span class="fa ' + cls + '" lang="fa" dir="rtl">' + esc(s) + "</span>";
 
 const state = {
-  proverbs: [],
-  themes: [],
-  source: "static",
-  favs: loadJSON(STORE.favs, []),
-  query: "",
-  theme: "all",
-  showAll: false,
-  heroMode: "meaning",
-  heroId: null,
-  quiz: null,
+  proverbs: [], themes: [], view: "reference",
+  q: "", theme: "all", register: "all", source: "all", sort: "default",
+  current: null, collection: "Bookmarks", cardRevealed: false, cardCurrent: null, cardDir: "fa-en",
+  exportScope: "filtered", script: "nastaliq", pro: null,
 };
 
-const view = document.getElementById("view");
+function isPro() { return !!(state.pro && state.pro.isUnlocked()); }
+function freeSet() { return new Set(state.proverbs.slice(0, R.FREE_COUNT).map((p) => p.id)); }
+function locked(p) { return !isPro() && !freeSet().has(p.id); }
+function requirePro(f) { if (isPro()) return true; if (state.pro && state.pro.requirePro) state.pro.requirePro(f); return false; }
+function load(k, fb) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch { return fb; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+function today() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove("show"), 2200); }
+function download(name, text, type) {
+  const blob = new Blob([text], { type: type || "text/plain;charset=utf-8" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function themeName(id) { const t = state.themes.find((x) => x.id === id); return t ? t.name : id; }
+function byId(id) { return state.proverbs.find((p) => p.id === id); }
+function collections() { const c = load(LS.collections, null); return c && typeof c === "object" ? c : { Bookmarks: [] }; }
 
-/* ---------------- ClayFolks Pro gate ---------------- */
-const FREE_COUNT = 16; // ~25% of the 65-proverb atlas stays free
-let pro = null;
-function isPro() { return Boolean(pro && pro.isUnlocked()); }
-function needPro(name) { return pro ? pro.requirePro(name) : false; }
-function freeIds() { return new Set(state.proverbs.slice(0, FREE_COUNT).map((p) => p.id)); }
-function isLockedProverb(p) { return !isPro() && !freeIds().has(p.id); }
-function lockPanel(title, text) {
-  return window.ClayFolksGate ? window.ClayFolksGate.panel(title, text) : "";
+function filtered() {
+  const list = R.filterReference(state.proverbs, { q: state.q, theme: state.theme, register: state.register, source: state.source });
+  return R.sortProverbs(list, state.sort);
 }
 
-/* ---------------- storage ---------------- */
-function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
+function filterBar(extra = "") {
+  const themeOpts = ['<option value="all">All themes</option>'].concat(state.themes.map((t) => '<option value="' + esc(t.id) + '"' + (state.theme === t.id ? " selected" : "") + ">" + esc(t.name) + " · " + esc(t.fa) + "</option>")).join("");
+  const sources = Array.from(new Set(state.proverbs.map(R.sourceGroup))).sort();
+  const srcOpts = ['<option value="all">All sources</option>'].concat(sources.map((s) => '<option value="' + esc(s) + '"' + (state.source === s ? " selected" : "") + ">" + esc(s) + "</option>")).join("");
+  return '<div class="toolbar filterbar">' +
+    '<input id="q" type="search" placeholder="Search Persian, transliteration or English  (/)" value="' + esc(state.q) + '" aria-label="Search">' +
+    '<select id="theme" aria-label="Theme">' + themeOpts + "</select>" +
+    '<select id="register" aria-label="Register"><option value="all">All registers</option><option value="literary"' + (state.register === "literary" ? " selected" : "") + '>Literary (classical verse)</option><option value="colloquial"' + (state.register === "colloquial" ? " selected" : "") + ">Colloquial (folk sayings)</option></select>" +
+    '<select id="source" aria-label="Source">' + srcOpts + "</select>" + extra + "</div>";
+}
+
+function listHtml(list) {
+  const cols = collections();
+  if (!list.length) return '<p class="empty">No entries match these filters.</p>';
+  return list.map((p, i) => '<button type="button" class="entry-item' + (p.id === state.current ? " sel" : "") + '" data-open="' + esc(p.id) + '">' +
+    '<span class="ei-n">' + (i + 1) + "</span>" +
+    '<span class="ei-body">' + fa(p.fa, "ei-fa") + '<span class="ei-tr">' + esc(p.transliteration) + '</span><span class="ei-en">' + esc(p.englishEquivalent) + "</span></span>" +
+    (locked(p) ? '<span class="tag pro">PRO</span>' : R.isBookmarked(cols, p.id) ? '<span class="bm" title="Bookmarked">★</span>' : "") + "</button>").join("");
+}
+
+function entryHtml(p) {
+  if (!p) return '<p class="empty">Select an entry.</p>';
+  const cols = collections();
+  const cards = load(LS.cards, {});
+  const notes = load(LS.notes, {});
+  const idx = state.proverbs.indexOf(p);
+  const head = '<div class="entry-head"><div class="toolbar"><span class="tag">' + (idx + 1) + " / " + state.proverbs.length + '</span><span class="tag ' + (R.registerOf(p) === "literary" ? "accent" : "") + '">' + R.registerLabel(R.registerOf(p)) + '</span><span class="tag">' + esc(R.sourceGroup(p)) + "</span>" +
+    (p.themes || []).map((t) => '<span class="tag">' + esc(themeName(t)) + "</span>").join("") + '</div><div class="toolbar">' +
+    '<button class="small" type="button" data-nav-entry="-1">‹ Prev</button><button class="small" type="button" data-nav-entry="1">Next ›</button></div></div>';
+  if (locked(p)) {
+    return head + '<div class="entry-fa locked-fa">' + fa(p.fa, "display") + '</div><p class="translit">' + esc(p.transliteration) + "</p>" +
+      '<div class="lockbox" style="margin-top:12px"><strong>Full reference entry is part of Pro</strong><p>The free tier includes ' + R.FREE_COUNT + " complete entries. Pro opens literal translations, meanings, English equivalents, examples and cultural usage notes for all " + state.proverbs.length + ' entries, plus collections, flashcards and exports.</p><button class="primary" type="button" data-unlock="The full reference entry">Unlock Pro</button></div>';
   }
-}
-function saveJSON(key, value) {
-  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage unavailable */ }
-}
-
-/* ---------------- data loading ---------------- */
-async function getJSON(url, timeoutMs) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs || 4000);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { Accept: "application/json" } });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const type = res.headers.get("content-type") || "";
-    if (type.indexOf("json") === -1) throw new Error("Not JSON");
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function loadData() {
-  try {
-    const health = await getJSON("api/health", 1200);
-    if (health && health.status === "ok") {
-      const [p, t] = await Promise.all([getJSON("api/proverbs?limit=1000"), getJSON("api/themes")]);
-      state.proverbs = p.items;
-      state.themes = t.themes;
-      state.source = "api";
-      return;
-    }
-  } catch (e) { /* no live server, use static files */ }
-  const [dataset, themes] = await Promise.all([getJSON("data/proverbs.json", 10000), getJSON("data/themes.json", 10000)]);
-  state.proverbs = dataset.proverbs;
-  state.themes = core.themeCounts(dataset.proverbs, themes.themes);
-  state.source = "static";
-}
-
-/* ---------------- helpers ---------------- */
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-}
-function themeName(id) {
-  const t = state.themes.find((x) => x.id === id);
-  return t ? t.name : id;
-}
-function isFav(id) { return state.favs.indexOf(id) !== -1; }
-function toggleFav(id) {
-  state.favs = isFav(id) ? state.favs.filter((x) => x !== id) : state.favs.concat([id]);
-  saveJSON(STORE.favs, state.favs);
-  updateSavedCount();
-  toast(isFav(id) ? "Saved to favorites" : "Removed from favorites");
-}
-function updateSavedCount() {
-  const el = document.getElementById("saved-count");
-  el.hidden = state.favs.length === 0;
-  el.textContent = String(state.favs.length);
-}
-let toastTimer;
-function toast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
-}
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast("Copied to clipboard");
-  } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); toast("Copied to clipboard"); } catch (err) { toast("Copy failed"); }
-    ta.remove();
-  }
-}
-function proverbText(p) {
-  return p.fa + "\n" + p.transliteration + "\nLiteral: " + p.literal + "\nMeaning: " + p.meaning + "\nEnglish equivalent: " + p.englishEquivalent;
-}
-async function shareProverb(p) {
-  const text = proverbText(p);
-  if (navigator.share) {
-    try { await navigator.share({ title: "Persian Proverb Atlas", text }); return; } catch (e) { /* cancelled */ }
-  }
-  copyText(text);
-}
-function download(filename, obj) {
-  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-function formatDate(day) {
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-}
-
-/* ---------------- proverb card ---------------- */
-function cardHTML(p, opts) {
-  const o = opts || {};
-  const fav = isFav(p.id);
-  const mode = state.showAll ? "both" : "compare";
-  return '<article class="card" data-id="' + esc(p.id) + '">' +
-    '<div class="card-head">' +
-      '<p class="card-fa" lang="fa" dir="rtl">' + esc(p.fa) + "</p>" +
-      '<button class="fav-btn' + (fav ? " on" : "") + '" type="button" data-action="fav" aria-pressed="' + fav + '" aria-label="' + (fav ? "Remove from" : "Save to") + ' favorites" title="Favorite">' + (fav ? "♥" : "♡") + "</button>" +
-    "</div>" +
+  const inCols = Object.keys(cols).filter((k) => cols[k].includes(p.id));
+  return head +
+    '<div class="entry-fa">' + fa(p.fa, "display") + "</div>" +
     '<p class="translit">' + esc(p.transliteration) + "</p>" +
-    '<div class="compare" data-mode="' + mode + '">' +
-      '<div class="side"><span class="k">Literal</span><p>' + esc(p.literal) + "</p></div>" +
-      '<div class="side real"><span class="k">Real meaning</span><p>' + esc(p.meaning) + "</p></div>" +
+    '<div class="gloss-grid">' +
+    '<div class="gloss"><h3>Literal translation</h3><p>' + esc(p.literal) + "</p></div>" +
+    '<div class="gloss"><h3>Meaning</h3><p>' + esc(p.meaning) + "</p></div>" +
+    '<div class="gloss"><h3>Idiomatic English equivalent</h3><p class="equiv">“' + esc(p.englishEquivalent) + "”</p></div>" +
     "</div>" +
-    '<div class="equiv"><span class="arrow">≈</span><span><span class="muted">English:</span> <b>' + esc(p.englishEquivalent) + "</b></span></div>" +
-    '<div class="details"' + (o.open && isPro() ? "" : " hidden") + ">" +
-      (p.example ? '<div class="example"><p class="fa" lang="fa" dir="rtl">' + esc(p.example.fa) + '</p><p class="muted">' + esc(p.example.en) + "</p></div>" : "") +
-      (p.note ? '<p class="note">' + esc(p.note) + "</p>" : "") +
-      '<span class="source-tag">Source: ' + esc(p.source) + "</span>" +
-    "</div>" +
-    '<div class="card-actions">' +
-      '<button class="btn small" type="button" data-action="details" aria-expanded="' + (o.open && isPro() ? "true" : "false") + '">' + (o.open && isPro() ? "Hide details" : "Example & notes") + (isPro() ? "" : " " + (window.ClayFolksGate ? window.ClayFolksGate.pill : "🔒 Pro")) + "</button>" +
-      '<button class="btn small" type="button" data-action="copy">Copy</button>' +
-    "</div>" +
-    '<div class="tags">' + p.themes.map((t) => '<button class="tag" type="button" data-action="theme" data-theme="' + esc(t) + '">' + esc(themeName(t)) + "</button>").join("") + "</div>" +
-  "</article>";
+    (p.example ? '<section class="sub-block"><h3>Usage example</h3><p>' + fa(p.example.fa, "example-fa") + '</p><p class="muted">' + esc(p.example.en) + "</p></section>" : "") +
+    '<section class="sub-block"><h3>Cultural &amp; usage note</h3><p>' + esc(p.note || "—") + '</p><p class="small muted" style="margin-top:4px">Source: ' + esc(p.source || "—") + "</p></section>" +
+    '<section class="sub-block"><h3>Collections &amp; study</h3><div class="toolbar">' +
+    '<select id="bm-collection" aria-label="Collection">' + Object.keys(cols).map((k) => '<option value="' + esc(k) + '"' + (state.collection === k ? " selected" : "") + ">" + esc(k) + "</option>").join("") + "</select>" +
+    '<button class="small" type="button" data-bookmark="' + esc(p.id) + '">' + ((cols[state.collection] || []).includes(p.id) ? "★ Remove from " : "☆ Save to ") + esc(state.collection) + "</button>" +
+    '<button class="small" type="button" data-new-collection="' + esc(p.id) + '">New collection…</button>' +
+    '<button class="small" type="button" data-card="' + esc(p.id) + '">' + (cards[p.id] ? "In flashcards" : "+ Add to flashcards") + "</button>" +
+    '<button class="small" type="button" data-copy="' + esc(p.id) + '">Copy citation</button></div>' +
+    (inCols.length ? '<p class="small muted" style="margin-top:6px">Saved in: ' + inCols.map(esc).join(", ") + "</p>" : "") +
+    '<label class="field" style="margin-top:8px">Personal note<textarea id="note" data-note="' + esc(p.id) + '" rows="2" placeholder="Add a note for this entry (saved in this browser)">' + esc(notes[p.id] || "") + "</textarea></label></section>" +
+    relatedHtml(p);
 }
 
-function bindCards(root) {
-  root.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-action]");
-    if (!btn || !root.contains(btn)) return;
-    const card = btn.closest(".card");
-    const p = card ? core.getProverb(state.proverbs, card.dataset.id) : null;
-    const action = btn.dataset.action;
-    if (action === "fav" && p) {
-      toggleFav(p.id);
-      const on = isFav(p.id);
-      btn.classList.toggle("on", on);
-      btn.textContent = on ? "♥" : "♡";
-      btn.setAttribute("aria-pressed", String(on));
-      if (btn.dataset.rerender) render();
-    } else if (action === "details" && card) {
-      if (!isPro()) { needPro("Examples, usage notes and sources"); return; }
-      const d = card.querySelector(".details");
-      d.hidden = !d.hidden;
-      btn.textContent = d.hidden ? "Example & notes" : "Hide details";
-      btn.setAttribute("aria-expanded", String(!d.hidden));
-    } else if (action === "copy" && p) {
-      copyText(proverbText(p));
-    } else if (action === "theme") {
-      state.theme = btn.dataset.theme;
-      state.query = "";
-      if (location.hash !== "#/explore") location.hash = "#/explore"; else render();
-    }
-  });
+function relatedHtml(p) {
+  const rel = core.relatedProverbs(state.proverbs, p, 4) || [];
+  if (!rel.length) return "";
+  return '<section class="sub-block"><h3>Related entries</h3><div class="chips">' + rel.map((r) => '<button class="chip" type="button" data-open="' + esc(r.id) + '">' + fa(r.fa) + "</button>").join("") + "</div></section>";
 }
 
-/* ---------------- views ---------------- */
-function renderToday() {
-  const day = core.isoDay(new Date());
-  const today = core.proverbOfTheDay(state.proverbs, day);
-  const hero = state.heroId ? core.getProverb(state.proverbs, state.heroId) || today : today;
-  const isToday = hero.id === today.id;
-  const related = core.relatedProverbs(state.proverbs, hero, 3);
-  const sources = new Set(state.proverbs.map((p) => p.source)).size;
-  const fav = isFav(hero.id);
-  const meaningText = state.heroMode === "literal" ? hero.literal : state.heroMode === "english" ? hero.englishEquivalent : hero.meaning;
-  const meaningLabel = state.heroMode === "literal" ? "Literal translation" : state.heroMode === "english" ? "Closest English proverb" : "Real meaning";
-
-  view.innerHTML =
-    '<section class="hero" aria-labelledby="hero-title">' +
-      '<div class="hero-top">' +
-        '<div><p class="eyebrow" id="hero-title">' + (isToday ? "Proverb of the day" : "Random proverb") + "</p>" +
-        '<span class="hero-date">' + (isToday ? esc(formatDate(day)) : "From the atlas") + "</span></div>" +
-        '<span class="chip">' + esc(hero.source) + "</span>" +
-      "</div>" +
-      '<p class="hero-fa" lang="fa" dir="rtl">' + esc(hero.fa) + "</p>" +
-      '<p class="translit">' + esc(hero.transliteration) + "</p>" +
-      '<div class="meaning-switch" role="group" aria-label="Show literal or real meaning">' +
-        ["literal", "meaning", "english"].map((m) => '<button type="button" data-hero-mode="' + m + '" aria-pressed="' + (state.heroMode === m) + '">' + ({ literal: "Literal", meaning: "Real meaning", english: "English equivalent" }[m]) + "</button>").join("") +
-      "</div>" +
-      '<p class="hero-meaning"><span class="label">' + meaningLabel + "</span>" + esc(meaningText) + "</p>" +
-      (hero.note ? '<p class="hero-date">' + esc(hero.note) + "</p>" : "") +
-      '<div class="hero-actions">' +
-        '<button class="btn ghost-light' + (fav ? " saved" : "") + '" type="button" data-hero="fav">' + (fav ? "♥ Saved" : "♡ Save") + "</button>" +
-        '<button class="btn ghost-light" type="button" data-hero="copy">Copy</button>' +
-        '<button class="btn ghost-light" type="button" data-hero="share">Share</button>' +
-        '<button class="btn ghost-light" type="button" data-hero="random">Surprise me</button>' +
-        (isToday ? "" : '<button class="btn ghost-light" type="button" data-hero="today">Back to today</button>') +
-      "</div>" +
-    "</section>" +
-    '<div class="stats">' +
-      '<div class="stat"><b>' + state.proverbs.length + "</b><span>Persian proverbs & idioms</span></div>" +
-      '<div class="stat"><b>' + state.themes.length + "</b><span>themes, from wisdom to humor</span></div>" +
-      '<div class="stat"><b>' + sources + "</b><span>folk and classical sources</span></div>" +
-      '<div class="stat"><b>' + state.favs.length + "</b><span>saved favorites</span></div>" +
-    "</div>" +
-    '<div class="section-head"><div><p class="eyebrow">Literal vs. real</p><h2>Related proverbs</h2></div><a class="btn" href="#/explore">Explore all →</a></div>' +
-    '<div class="grid" id="related">' + related.map((p) => cardHTML(p)).join("") + "</div>";
-
-  view.querySelectorAll("[data-hero-mode]").forEach((b) => b.addEventListener("click", () => { state.heroMode = b.dataset.heroMode; renderToday(); }));
-  view.querySelectorAll("[data-hero]").forEach((b) => b.addEventListener("click", () => {
-    const a = b.dataset.hero;
-    if (a === "fav") { toggleFav(hero.id); renderToday(); }
-    if (a === "copy") copyText(proverbText(hero));
-    if (a === "share") shareProverb(hero);
-    if (a === "random") {
-      const pool = isPro() ? state.proverbs : state.proverbs.slice(0, FREE_COUNT);
-      let pick = core.randomProverb(pool);
-      if (pool.length > 1) while (pick.id === hero.id) pick = core.randomProverb(pool);
-      state.heroId = pick.id;
-      renderToday();
-    }
-    if (a === "today") { state.heroId = null; renderToday(); }
-  }));
-  bindCards(view.querySelector("#related"));
+function viewReference() {
+  const list = filtered();
+  let cur = byId(state.current);
+  if (!cur || !list.includes(cur)) cur = list[0] || state.proverbs[0];
+  state.current = cur ? cur.id : null;
+  const day = core.proverbOfTheDay(state.proverbs, today());
+  return '<div class="view"><section class="panel"><div class="body filter-body">' + filterBar('<select id="sort" aria-label="Sort"><option value="default">Atlas order</option><option value="alpha-fa"' + (state.sort === "alpha-fa" ? " selected" : "") + '>Persian alphabetical</option><option value="alpha-en"' + (state.sort === "alpha-en" ? " selected" : "") + '>Transliteration A–Z</option><option value="source"' + (state.sort === "source" ? " selected" : "") + '>By source</option></select><span class="sub muted">' + list.length + " of " + state.proverbs.length + '</span><button class="small" type="button" data-open="' + esc(day.id) + '" title="Entry of the day">Entry of the day</button>') + "</div></section>" +
+    '<div class="cols ref-cols"><section class="panel"><header><h2>Entries</h2><span class="spacer"></span><span class="sub">' + list.length + '</span></header><div class="entry-list" id="entry-list">' + listHtml(list) + "</div></section>" +
+    '<section class="panel entry-panel"><header><h2>Reference entry</h2><span class="spacer"></span><button class="small" type="button" data-script-toggle>' + (state.script === "nastaliq" ? "Nastaliq" : "Naskh") + ' script</button></header><div class="body entry-body">' + entryHtml(cur) + "</div></section></div></div>";
 }
 
-function chipsHTML() {
-  return '<div class="chips" role="group" aria-label="Filter by theme">' +
-    '<button class="chip" type="button" data-theme="all" aria-pressed="' + (state.theme === "all") + '">All<span class="count">' + state.proverbs.length + "</span></button>" +
-    state.themes.map((t) => '<button class="chip" type="button" data-theme="' + esc(t.id) + '" aria-pressed="' + (state.theme === t.id) + '">' + esc(t.name) + '<span class="fa-inline" lang="fa">' + esc(t.fa) + '</span><span class="count">' + t.count + "</span></button>").join("") +
-    "</div>";
+function viewBrowse() {
+  const list = filtered();
+  return '<div class="view"><section class="panel"><header><h2>Reference index</h2><span class="spacer"></span><span class="sub">' + list.length + ' entries</span></header><div class="body filter-body">' + filterBar("") + "</div>" +
+    '<div class="table-wrap" style="max-height:none"><table class="grid index-table"><thead><tr><th>#</th><th class="rtl">فارسی</th><th>Transliteration</th><th>Literal translation</th><th>English equivalent</th><th>Register</th><th>Source</th><th>Themes</th></tr></thead><tbody>' +
+    list.map((p, i) => { const l = locked(p); return '<tr class="clickable" data-open="' + esc(p.id) + '"><td class="muted">' + (i + 1) + '</td><td class="rtl">' + fa(p.fa, "cell-fa") + "</td><td><em>" + esc(p.transliteration) + "</em></td><td>" + (l ? '<span class="tag pro">PRO</span>' : esc(p.literal)) + "</td><td>" + (l ? "" : esc(p.englishEquivalent)) + "</td><td>" + R.registerLabel(R.registerOf(p)) + "</td><td>" + esc(R.sourceGroup(p)) + '</td><td class="small">' + (p.themes || []).map(themeName).map(esc).join(", ") + "</td></tr>"; }).join("") +
+    "</tbody></table></div></section></div>";
 }
 
-function renderExplore() {
-  view.innerHTML =
-    '<p class="eyebrow">Literal vs. real meaning explorer</p>' +
-    "<h1>Explore the atlas</h1>" +
-    '<p class="muted">Search in Persian, transliteration, English meanings, or English equivalents. Each card sets the vivid literal image beside what the proverb really means.</p>' +
-    '<div class="toolbar">' +
-      '<div class="search-wrap"><input id="search" type="search" placeholder="Search: صبر, sabr, patience, sour grapes…" value="' + esc(state.query) + '" aria-label="Search proverbs" autocomplete="off"></div>' +
-      chipsHTML() +
-    "</div>" +
-    '<div class="result-line"><span id="result-count"></span>' +
-      '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="segmented" role="group" aria-label="Card layout">' +
-        '<button type="button" data-layout="compare" aria-pressed="' + !state.showAll + '">Compare</button>' +
-        '<button type="button" data-layout="details" aria-pressed="' + state.showAll + '">With details</button>' +
-      "</span>" +
-      '<button class="btn small" type="button" id="shuffle">Shuffle</button></span>' +
-    "</div>" +
-    '<div class="grid" id="results"></div>';
-
-  const results = view.querySelector("#results");
-  let order = null;
-  const paint = () => {
-    let list = core.filterProverbs(state.proverbs, { q: state.query, theme: state.theme });
-    if (order) list = list.slice().sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
-    const lockedCount = list.filter((p) => isLockedProverb(p)).length;
-    if (!isPro()) list = list.filter((p) => !isLockedProverb(p));
-    view.querySelector("#result-count").textContent = list.length + (list.length === 1 ? " proverb" : " proverbs") + (state.theme !== "all" ? " in " + themeName(state.theme) : "") + (lockedCount ? " · " + lockedCount + " more in Pro" : "");
-    results.innerHTML = (list.length
-      ? list.map((p) => cardHTML(p, { open: state.showAll })).join("")
-      : '<div class="empty" style="grid-column:1/-1">No free proverbs match. ' + (lockedCount ? "More matches are in the Pro atlas." : "Try another word or theme.") + "</div>") +
-      (lockedCount ? '<div style="grid-column:1/-1">' + lockPanel(lockedCount + " more proverbs in the full atlas", "Unlock Pro to browse, search and study all " + state.proverbs.length + " Persian proverbs and idioms.") + "</div>" : "");
-  };
-  paint();
-
-  view.querySelector("#search").addEventListener("input", (e) => { state.query = e.target.value; paint(); });
-  view.querySelector(".chips").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-theme]");
-    if (!b) return;
-    state.theme = b.dataset.theme;
-    view.querySelectorAll(".chips .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.theme === state.theme)));
-    paint();
-  });
-  view.querySelectorAll("[data-layout]").forEach((b) => {
-    if (b.dataset.layout === "details" && !isPro() && window.ClayFolksGate) b.insertAdjacentHTML("beforeend", " " + window.ClayFolksGate.pill);
-    b.addEventListener("click", () => {
-    if (b.dataset.layout === "details" && !isPro()) { needPro("The \"With details\" layout"); return; }
-    state.showAll = b.dataset.layout === "details";
-    view.querySelectorAll("[data-layout]").forEach((c) => c.setAttribute("aria-pressed", String((c.dataset.layout === "details") === state.showAll)));
-    paint();
-    });
-  });
-  view.querySelector("#shuffle").addEventListener("click", () => {
-    order = state.proverbs.map((p) => p.id).sort(() => Math.random() - 0.5);
-    paint();
-  });
-  bindCards(results);
+function viewCollections() {
+  const cols = collections();
+  if (!cols[state.collection]) state.collection = Object.keys(cols)[0] || "Bookmarks";
+  const ids = cols[state.collection] || [];
+  const items = ids.map(byId).filter(Boolean);
+  return '<div class="view"><div class="cols c-side"><section class="panel"><header><h2>Collections</h2><span class="spacer"></span><button class="small" type="button" data-new-collection="">New…</button></header><div class="coll-list">' +
+    Object.keys(cols).map((k) => '<button type="button" class="root-item' + (k === state.collection ? " sel" : "") + '" data-coll="' + esc(k) + '"><span class="rf">' + esc(k) + '</span><span class="rm">' + cols[k].length + " entries</span></button>").join("") +
+    '</div><div class="body small muted">Collections and bookmarks are stored in this browser only.</div></section>' +
+    '<section class="panel"><header><h2>' + esc(state.collection) + '</h2><span class="spacer"></span><span class="sub">' + items.length + ' entries</span>' +
+    (state.collection !== "Bookmarks" ? '<button class="small danger" type="button" data-del-coll="' + esc(state.collection) + '">Delete collection</button>' : "") +
+    '<button class="small" type="button" data-export-coll="md">Markdown</button><button class="small" type="button" data-export-coll="csv">CSV</button></header>' +
+    (items.length ? '<div class="table-wrap" style="max-height:none"><table class="grid"><thead><tr><th class="rtl">فارسی</th><th>Transliteration</th><th>Meaning</th><th>English equivalent</th><th></th></tr></thead><tbody>' +
+      items.map((p) => '<tr><td class="rtl"><button class="link" type="button" data-open="' + esc(p.id) + '">' + fa(p.fa, "cell-fa") + "</button></td><td><em>" + esc(p.transliteration) + "</em></td><td>" + (locked(p) ? '<span class="tag pro">PRO</span>' : esc(p.meaning)) + "</td><td>" + (locked(p) ? "" : esc(p.englishEquivalent)) + '</td><td class="right"><button class="small" type="button" data-uncoll="' + esc(p.id) + '">Remove</button></td></tr>').join("") +
+      "</tbody></table></div>" : '<div class="empty">No entries in this collection yet. Open an entry in the Reference view and choose “Save to ' + esc(state.collection) + "”.</div>") + "</section></div></div>";
 }
 
-/* ---------------- quiz ---------------- */
-const QUIZ_LENGTH = 10;
-
-function startQuiz(mode) {
-  if (mode === "english" && !isPro()) { needPro("Match the English proverb quiz"); return; }
-  const pool = isPro() ? state.proverbs : state.proverbs.slice(0, FREE_COUNT);
-  state.quiz = {
-    mode,
-    questions: core.buildQuiz(pool, { count: QUIZ_LENGTH, mode, seed: String(Date.now()) + Math.random() }),
-    index: 0,
-    score: 0,
-    streak: 0,
-    bestStreak: 0,
-    answered: null,
-  };
-  renderQuiz();
-}
-
-function renderQuiz() {
-  const q = state.quiz;
-  if (!q) {
-    const best = loadJSON(STORE.best, { meaning: 0, english: 0 });
-    view.innerHTML =
-      '<div class="quiz-wrap">' +
-        '<p class="eyebrow">Quiz & match mode</p><h1>How well do you read between the lines?</h1>' +
-        '<p class="muted">Ten rounds. Read the Persian proverb and its literal image, then pick the real meaning or the matching English proverb. Build a streak and beat your best.</p>' +
-        '<div class="grid" style="margin-top:18px">' +
-          '<div class="card"><h3>Guess the meaning</h3><p class="muted">Choose what the proverb really means.</p><p>Best: <b>' + (best.meaning || 0) + " / " + QUIZ_LENGTH + '</b></p><button class="btn primary" type="button" data-start="meaning">Start</button></div>' +
-          '<div class="card"><h3>Match the English proverb</h3><p class="muted">Choose the closest English proverb.</p><p>Best: <b>' + (best.english || 0) + " / " + QUIZ_LENGTH + '</b></p><button class="btn primary" type="button" data-start="english">Start</button></div>' +
-        "</div>" +
-      "</div>";
-    if (!isPro()) {
-      const eb = view.querySelector('[data-start="english"]');
-      if (eb && window.ClayFolksGate) eb.insertAdjacentHTML("beforebegin", window.ClayFolksGate.pill + " ");
-    }
-    view.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", () => startQuiz(b.dataset.start)));
-    return;
+function viewFlashcards() {
+  const cards = load(LS.cards, {});
+  const ids = Object.keys(cards).filter(byId);
+  const due = R.dueFlashcards(Object.fromEntries(ids.map((i) => [i, cards[i]])), today());
+  if (!state.cardCurrent || !cards[state.cardCurrent] || (!due.some((c) => c.id === state.cardCurrent) && due.length)) state.cardCurrent = due.length ? due[0].id : null;
+  const p = state.cardCurrent ? byId(state.cardCurrent) : null;
+  let card;
+  if (!ids.length) card = '<div class="empty">No flashcards yet. Add entries from the Reference view, or load a starter deck.</div>';
+  else if (!p) card = '<div class="empty">No cards due today. Next review: ' + esc(ids.map((i) => cards[i].due).sort()[0]) + ".</div>";
+  else {
+    const c = cards[p.id];
+    const front = state.cardDir === "fa-en" ? '<div class="fc-front">' + fa(p.fa, "display") + '</div><p class="translit">' + esc(p.transliteration) + "</p>" : '<div class="fc-front en">' + esc(p.englishEquivalent) + "</div>";
+    const back = state.cardDir === "fa-en" ? '<div class="fc-back"><p><strong>Meaning:</strong> ' + esc(p.meaning) + '</p><p><strong>English equivalent:</strong> “' + esc(p.englishEquivalent) + '”</p><p class="muted"><strong>Literal:</strong> ' + esc(p.literal) + "</p></div>"
+      : '<div class="fc-back">' + fa(p.fa, "display") + '<p class="translit">' + esc(p.transliteration) + "</p><p>" + esc(p.meaning) + "</p></div>";
+    card = '<div class="flash"><div class="small muted">Box ' + c.box + " of 5 · reviewed " + c.seen + " times</div>" + front +
+      (state.cardRevealed ? back + '<div class="toolbar grades"><button type="button" data-fc="0" class="g-again">Did not know</button><button type="button" data-fc="1" class="primary">Knew it</button></div>' : '<button class="primary" type="button" data-fc-reveal>Reveal <kbd>Space</kbd></button>') + "</div>";
   }
-
-  if (q.index >= q.questions.length) {
-    const best = loadJSON(STORE.best, { meaning: 0, english: 0 });
-    const isBest = q.score > (best[q.mode] || 0);
-    if (isBest) { best[q.mode] = q.score; saveJSON(STORE.best, best); }
-    const rank = q.score === QUIZ_LENGTH ? "Master of meanings" : q.score >= 7 ? "Sharp reader" : q.score >= 4 ? "Curious learner" : "Just getting started";
-    view.innerHTML =
-      '<div class="quiz-wrap"><div class="quiz-card result-card">' +
-        '<p class="eyebrow">Round complete</p><div class="score-big">' + q.score + " / " + q.questions.length + "</div>" +
-        "<h2>" + rank + "</h2>" +
-        '<p class="muted">Best streak: ' + q.bestStreak + (isBest ? " · New personal best!" : "") + "</p>" +
-        '<div class="hero-actions" style="justify-content:center">' +
-          '<button class="btn primary" type="button" data-again>Play again</button>' +
-          '<button class="btn" type="button" data-menu>Change mode</button>' +
-          '<a class="btn" href="#/explore">Review the atlas</a>' +
-        "</div>" +
-      "</div></div>";
-    view.querySelector("[data-again]").addEventListener("click", () => startQuiz(q.mode));
-    view.querySelector("[data-menu]").addEventListener("click", () => { state.quiz = null; renderQuiz(); });
-    return;
-  }
-
-  const item = q.questions[q.index];
-  const answered = q.answered;
-  view.innerHTML =
-    '<div class="quiz-wrap">' +
-      '<div class="quiz-bar">' +
-        '<div><p class="eyebrow">' + esc(core.QUIZ_MODES[q.mode].label) + '</p><b>Question ' + (q.index + 1) + " of " + q.questions.length + "</b></div>" +
-        '<div class="quiz-stats"><span>Score <b>' + q.score + '</b></span><span>Streak <b>' + q.streak + "</b>🔥</span></div>" +
-      "</div>" +
-      '<div class="progress"><i style="width:' + ((q.index + (answered != null ? 1 : 0)) / q.questions.length * 100) + '%"></i></div>' +
-      '<div class="quiz-card">' +
-        '<p class="quiz-fa" lang="fa" dir="rtl">' + esc(item.fa) + "</p>" +
-        '<p class="translit" style="text-align:center">' + esc(item.transliteration) + "</p>" +
-        '<p class="quiz-literal">Literal: ' + esc(item.literal) + "</p>" +
-        '<p style="font-weight:600">' + esc(item.prompt) + "</p>" +
-        '<div class="options">' + item.options.map((opt, i) => {
-          let cls = "";
-          if (answered != null) {
-            if (i === item.answerIndex) cls = " correct";
-            else if (i === answered) cls = " wrong";
-          }
-          return '<button class="option' + cls + '" type="button" data-opt="' + i + '"' + (answered != null ? " disabled" : "") + '><span class="letter">' + "ABCD"[i] + "</span><span>" + esc(opt) + "</span></button>";
-        }).join("") + "</div>" +
-        (answered != null
-          ? '<div class="explain"><b>' + (answered === item.answerIndex ? "Correct!" : "Not quite.") + "</b>" +
-            '<p lang="fa" dir="rtl" class="fa">' + esc(item.fa) + "</p>" +
-            "<p>" + esc(item.explanation) + "</p>" +
-            '<p class="muted">English equivalent: <b>' + esc(item.englishEquivalent) + "</b></p></div>" +
-            '<div class="quiz-next"><button class="btn primary" type="button" data-next>' + (q.index + 1 < q.questions.length ? "Next →" : "See results") + "</button></div>"
-          : "") +
-      "</div>" +
-    "</div>";
-
-  view.querySelectorAll("[data-opt]").forEach((b) => b.addEventListener("click", () => {
-    const i = Number(b.dataset.opt);
-    q.answered = i;
-    if (i === item.answerIndex) { q.score++; q.streak++; q.bestStreak = Math.max(q.bestStreak, q.streak); }
-    else q.streak = 0;
-    renderQuiz();
-  }));
-  const next = view.querySelector("[data-next]");
-  if (next) next.addEventListener("click", () => { q.index++; q.answered = null; renderQuiz(); });
+  const boxes = [1, 2, 3, 4, 5].map((b) => ids.filter((i) => cards[i].box === b).length);
+  return '<div class="view"><div class="kpis"><div class="kpi"><div class="k">Flashcards</div><div class="v">' + ids.length + '</div><div class="n">saved in this browser</div></div>' +
+    '<div class="kpi"><div class="k">Due today</div><div class="v accent">' + due.length + '</div><div class="n">' + esc(today()) + "</div></div>" +
+    '<div class="kpi"><div class="k">Mature (box 4–5)</div><div class="v ok">' + (boxes[3] + boxes[4]) + '</div><div class="n">reviewed successfully several times</div></div>' +
+    '<div class="kpi"><div class="k">Direction</div><div class="v" style="font-size:15px">' + (state.cardDir === "fa-en" ? "Persian → English" : "English → Persian") + '</div><div class="n"><button class="link" type="button" data-fc-dir>Switch direction</button></div></div></div>' +
+    '<div class="cols c-side-r"><section class="panel"><header><h2>Study session</h2><span class="spacer"></span><span class="sub">Leitner boxes</span></header><div class="body">' + card + "</div></section>" +
+    '<section class="panel"><header><h2>Decks</h2></header><div class="body stack"><div class="toolbar"><button class="small" type="button" data-fc-load="free">Load free entries</button><button class="small" type="button" data-fc-load="literary">Load literary verse' + (isPro() ? "" : ' <span class="tag pro">PRO</span>') + '</button><button class="small" type="button" data-fc-load="all">Load full atlas' + (isPro() ? "" : ' <span class="tag pro">PRO</span>') + '</button><button class="small" type="button" data-fc-load="collection">Load “' + esc(state.collection) + "”" + (isPro() ? "" : ' <span class="tag pro">PRO</span>') + "</button></div>" +
+    '<table class="grid"><thead><tr><th>Box</th><th class="num">Cards</th><th>Review interval</th></tr></thead><tbody>' + boxes.map((n, i) => "<tr><td>Box " + (i + 1) + '</td><td class="num">' + n + "</td><td>" + R.LEITNER_DAYS[i + 1] + " days</td></tr>").join("") + "</tbody></table>" +
+    (ids.length ? '<button class="small danger" type="button" data-fc-reset>Reset flashcards</button>' : "") + "</div></section></div></div>";
 }
 
-/* ---------------- saved ---------------- */
-function renderSaved() {
-  const list = state.favs.map((id) => core.getProverb(state.proverbs, id)).filter(Boolean);
-  view.innerHTML =
-    '<p class="eyebrow">Bookmarks</p><h1>Saved proverbs</h1>' +
-    '<p class="muted">Favorites are stored only in this browser.</p>' +
-    '<div class="result-line"><span>' + list.length + (list.length === 1 ? " saved proverb" : " saved proverbs") + "</span>" +
-      '<span style="display:flex;gap:8px;flex-wrap:wrap">' +
-        '<button class="btn small" type="button" id="export"' + (list.length ? "" : " disabled") + ">Export JSON</button>" +
-        '<button class="btn small" type="button" id="clear"' + (list.length ? "" : " disabled") + ">Clear all</button>" +
-      "</span></div>" +
-    (list.length
-      ? '<div class="grid" id="saved-grid">' + list.map((p) => cardHTML(p)).join("") + "</div>"
-      : '<div class="empty">Nothing saved yet. Tap ♡ on any proverb to keep it here.</div>');
-  const grid = view.querySelector("#saved-grid");
-  if (grid) {
-    grid.addEventListener("click", (e) => {
-      const b = e.target.closest('[data-action="fav"]');
-      if (b) setTimeout(renderSaved, 0);
-    });
-    bindCards(grid);
-  }
-  if (!isPro() && window.ClayFolksGate) view.querySelector("#export").insertAdjacentHTML("beforeend", " " + window.ClayFolksGate.pill);
-  view.querySelector("#export").addEventListener("click", () => {
-    if (!isPro()) { needPro("Export favorites"); return; }
-    download("persian-proverb-atlas-favorites.json", { exported: new Date().toISOString(), count: list.length, favorites: list });
-    toast("Favorites exported");
-  });
-  view.querySelector("#clear").addEventListener("click", () => {
-    state.favs = [];
-    saveJSON(STORE.favs, state.favs);
-    updateSavedCount();
-    renderSaved();
-  });
+function exportList() {
+  if (state.exportScope === "collection") { const cols = collections(); return (cols[state.collection] || []).map(byId).filter(Boolean); }
+  if (state.exportScope === "all") return state.proverbs;
+  return filtered();
 }
 
-/* ---------------- API explorer ---------------- */
-const API_ENDPOINTS = [
-  { id: "index", label: "api/", staticPath: "api/index.json", livePath: "api/health", desc: "Endpoint index / health" },
-  { id: "proverbs", label: "api/proverbs.json", staticPath: "api/proverbs.json", livePath: "api/proverbs", desc: "All proverbs" },
-  { id: "themes", label: "api/themes.json", staticPath: "api/themes.json", livePath: "api/themes", desc: "Themes with counts" },
-  { id: "daily", label: "api/daily.json", staticPath: "api/daily.json", livePath: "api/daily", desc: "Proverb of the day" },
-  { id: "random", label: "api/random.json", staticPath: "api/random.json", livePath: "api/proverbs/random", desc: "A random proverb" },
-  { id: "one", label: "api/proverbs/ghatre-ghatre.json", staticPath: "api/proverbs/ghatre-ghatre.json", livePath: "api/proverbs/ghatre-ghatre", desc: "One proverb by id" },
-  { id: "search", label: "api/proverbs?theme=patience", staticPath: "api/proverbs.json", livePath: "api/proverbs?theme=patience", desc: "Filter by theme (live API filters; static returns all)" },
-  { id: "quiz", label: "api/quiz?count=3", staticPath: "api/proverbs.json", livePath: "api/quiz?count=3&seed=demo", desc: "Quiz questions (live API only)" },
-];
-
-function renderApi() {
-  if (!isPro()) {
-    view.innerHTML = '<p class="eyebrow">REST API explorer</p><h1>Browse the JSON</h1>' +
-      lockPanel("REST API Explorer", "Try every JSON endpoint, inspect responses, timings and payload sizes, and copy results with Pro.");
-    return;
-  }
-  view.innerHTML =
-    '<p class="eyebrow">REST API explorer</p><h1>Browse the JSON</h1>' +
-    '<p class="muted">The dataset is published as read-only RESTful JSON. On GitHub Pages the static files under <code>api/</code> answer directly; when the Node server (<code>npm start</code>) is running, the live endpoints add search, filters, random picks and quizzes.</p>' +
-    '<div class="api-layout">' +
-      '<div class="api-list">' + API_ENDPOINTS.map((e, i) => '<button class="api-item' + (i === 1 ? " active" : "") + '" type="button" data-ep="' + e.id + '"><code>' + esc(e.label) + "</code><small>" + esc(e.desc) + "</small></button>").join("") + "</div>" +
-      '<div class="api-panel">' +
-        '<div class="api-url"><input id="api-url" aria-label="Endpoint URL" spellcheck="false"><button class="btn small primary" type="button" id="api-fetch">Fetch</button><button class="btn small" type="button" id="api-copy">Copy JSON</button></div>' +
-        '<div class="api-meta" id="api-meta"></div>' +
-        '<pre class="code" id="api-out">Loading…</pre>' +
-      "</div>" +
-    "</div>" +
-    '<div class="section-head"><h2>Endpoints</h2></div>' +
-    '<div class="table-scroll"><table class="endpoint-table"><thead><tr><th>Live REST API (Node)</th><th>Static JSON (GitHub Pages)</th><th>Description</th></tr></thead><tbody>' +
-      [
-        ["GET /api/health", "api/index.json", "Service status and counts"],
-        ["GET /api/proverbs?q=&theme=&limit=&offset=", "api/proverbs.json", "All proverbs, with search, theme filter and paging"],
-        ["GET /api/proverbs/:id", "api/proverbs/{id}.json", "One proverb plus related ids"],
-        ["GET /api/proverbs/random?theme=", "api/random.json", "A random proverb"],
-        ["GET /api/themes", "api/themes.json", "Themes with Persian names and counts"],
-        ["GET /api/themes/:id", "api/themes.json", "One theme and its proverbs"],
-        ["GET /api/daily?date=YYYY-MM-DD", "api/daily.json", "Proverb of the day"],
-        ["GET /api/quiz?count=&mode=&seed=", "—", "Multiple-choice quiz"],
-        ["GET /api/search?q=", "api/proverbs.json", "Search across all fields"],
-      ].map((r) => "<tr><td><code>" + esc(r[0]) + "</code></td><td><code>" + esc(r[1]) + "</code></td><td>" + esc(r[2]) + "</td></tr>").join("") +
-    "</tbody></table></div>";
-
-  const input = view.querySelector("#api-url");
-  const out = view.querySelector("#api-out");
-  const meta = view.querySelector("#api-meta");
-  let current = API_ENDPOINTS[1];
-
-  const run = async (url) => {
-    out.textContent = "Loading…";
-    meta.innerHTML = "";
-    const t0 = performance.now();
-    try {
-      const res = await fetch(url, { headers: { Accept: "application/json" } });
-      const text = await res.text();
-      const ms = Math.round(performance.now() - t0);
-      let pretty = text;
-      try { pretty = JSON.stringify(JSON.parse(text), null, 2); } catch (e) { /* not JSON */ }
-      out.textContent = pretty.length > 60000 ? pretty.slice(0, 60000) + "\n… (truncated)" : pretty;
-      meta.innerHTML = '<span class="' + (res.ok ? "ok" : "bad") + '">HTTP ' + res.status + "</span><span>" + ms + " ms</span><span>" + esc(res.headers.get("content-type") || "") + "</span><span>" + text.length.toLocaleString() + " bytes</span>";
-    } catch (e) {
-      out.textContent = "Request failed: " + e.message + "\nIf you are offline, the cached JSON is still available after the first visit.";
-      meta.innerHTML = '<span class="bad">Offline or blocked</span>';
-    }
-  };
-
-  const select = (ep) => {
-    current = ep;
-    const path = state.source === "api" ? ep.livePath : ep.staticPath;
-    input.value = new URL(path, location.href).href;
-    view.querySelectorAll(".api-item").forEach((b) => b.classList.toggle("active", b.dataset.ep === ep.id));
-    run(input.value);
-  };
-
-  view.querySelector(".api-list").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ep]");
-    if (b) select(API_ENDPOINTS.find((x) => x.id === b.dataset.ep));
-  });
-  view.querySelector("#api-fetch").addEventListener("click", () => run(input.value));
-  input.addEventListener("keydown", (e) => { if (e.key === "Enter") run(input.value); });
-  view.querySelector("#api-copy").addEventListener("click", () => copyText(out.textContent));
-  select(current);
-}
-
-/* ---------------- routing & theme ---------------- */
-function route() {
-  const h = (location.hash || "#/today").replace(/^#\/?/, "").split("?")[0];
-  return ["today", "explore", "quiz", "saved", "api"].indexOf(h) !== -1 ? h : "today";
+function viewExport() {
+  const list = exportList();
+  return '<div class="view"><div class="cols c-2"><section class="panel"><header><h2>Reference export</h2><span class="spacer"></span>' + (isPro() ? "" : '<span class="tag pro">PRO</span>') + '</header><div class="body stack">' +
+    '<div class="toolbar"><label class="inline">Scope <select id="export-scope"><option value="filtered"' + (state.exportScope === "filtered" ? " selected" : "") + ">Current filtered results (" + filtered().length + ')</option><option value="collection"' + (state.exportScope === "collection" ? " selected" : "") + ">Collection “" + esc(state.collection) + '”</option><option value="all"' + (state.exportScope === "all" ? " selected" : "") + ">Full atlas (" + state.proverbs.length + ")</option></select></label><span class=\"sub muted\">" + list.length + " entries</span></div>" +
+    '<div class="export-grid"><div class="export-item"><strong>Markdown reference</strong><p class="small muted">Numbered entries with Persian text, transliteration, literal translation, meaning, equivalent and notes.</p><button class="primary" type="button" data-export="md">Export Markdown</button></div>' +
+    '<div class="export-item"><strong>CSV spreadsheet</strong><p class="small muted">UTF-8 with BOM so Persian text opens correctly in Excel.</p><button type="button" data-export="csv">Export CSV</button></div>' +
+    '<div class="export-item"><strong>JSON data</strong><p class="small muted">Structured records for research notes or other tools.</p><button type="button" data-export="json">Export JSON</button></div>' +
+    '<div class="export-item"><strong>Printable reference</strong><p class="small muted">Print or save as PDF with Persian typography preserved.</p><button type="button" data-export="print">Print</button></div></div>' +
+    (isPro() ? "" : '<div class="notice pro">Exports are a Pro workflow. You can preview the printable reference below.</div>') + "</div></section>" +
+    '<section class="panel"><header><h2>Markdown preview</h2></header><div class="body"><pre class="preview">' + esc(R.exportMarkdown(list.slice(0, 3)).split("\n").slice(0, 30).join("\n")) + "</pre></div></section></div>" +
+    '<section class="panel print-ref"><header><h2>Printable reference</h2><span class="spacer"></span><span class="sub">' + list.length + ' entries</span></header><div class="print-list">' +
+    list.map((p, i) => '<article class="print-entry"><div class="pe-n">' + (i + 1) + '</div><div>' + fa(p.fa, "cell-fa") + '<p class="translit small">' + esc(p.transliteration) + "</p>" +
+      (locked(p) ? '<p class="small muted">Full entry available with Pro.</p>' : "<p><strong>Literal:</strong> " + esc(p.literal) + "</p><p><strong>Meaning:</strong> " + esc(p.meaning) + "</p><p><strong>English equivalent:</strong> " + esc(p.englishEquivalent) + '</p><p class="small muted">' + esc(R.registerLabel(R.registerOf(p))) + " · " + esc(p.source || "") + "</p>") + "</div></article>").join("") +
+    "</div></section></div>";
 }
 
 function render() {
-  const r = route();
-  document.querySelectorAll('.nav a[data-nav="api"]').forEach((a) => window.ClayFolksGate && window.ClayFolksGate.markTab(a, !isPro()));
-  document.querySelectorAll(".nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === r));
-  if (r === "today") renderToday();
-  else if (r === "explore") renderExplore();
-  else if (r === "quiz") renderQuiz();
-  else if (r === "saved") renderSaved();
-  else if (r === "api") renderApi();
+  const main = $("#main");
+  document.body.classList.toggle("script-naskh", state.script === "naskh");
+  main.innerHTML = { reference: viewReference, browse: viewBrowse, collections: viewCollections, flashcards: viewFlashcards, export: viewExport }[state.view]();
+  $$(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === state.view)));
+  $("#status-left").textContent = state.proverbs.length + " entries · " + state.proverbs.filter((p) => R.registerOf(p) === "literary").length + " literary · " + state.themes.length + " themes · " + (isPro() ? "Pro license active" : "Free tier: " + R.FREE_COUNT + " full entries");
 }
 
-function applyTheme(theme) {
+function go(view) {
+  if (!VIEWS.includes(view)) view = "reference";
+  state.view = view;
+  if (location.hash.slice(1) !== view) history.replaceState(null, "", "#" + view);
+  render();
+  $("#main").scrollTop = 0;
+}
+function openEntry(id) { state.current = id; go("reference"); }
+
+function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1024" : "#1b2a6b");
+  $("#theme-toggle").textContent = theme === "dark" ? "Light" : "Dark";
+  try { localStorage.setItem(LS.theme, theme); } catch {}
 }
 
-function initTheme() {
-  const saved = loadJSON(STORE.theme, null);
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  applyTheme(saved || (prefersDark ? "dark" : "light"));
-  document.getElementById("theme-toggle").addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    applyTheme(next);
-    saveJSON(STORE.theme, next);
-  });
+function toggleBookmark(id) {
+  const p = byId(id);
+  if (!p) return;
+  if (!isPro() && !requirePro("Bookmark collections")) return;
+  let cols = collections();
+  const name = state.collection;
+  if ((cols[name] || []).includes(id)) { cols = R.removeFromCollection(cols, name, id); toast("Removed from " + name); }
+  else { cols = R.addToCollection(cols, name, id); toast("Saved to " + name); }
+  save(LS.collections, cols);
+  render();
 }
 
-async function main() {
-  initTheme();
-  if (window.ClayFolksPro && window.ClayFolksProConfig) {
-    const cfg = window.ClayFolksProConfig;
-    pro = window.ClayFolksPro.init({
-      app: cfg.slug,
-      buyBundleUrl: cfg.buyBundleUrl,
-      buyAllUrl: cfg.buyAllUrl,
-      mount: ".top-actions",
-      freeLabel: "Free Mode",
-      onChange: () => { if (state.proverbs.length) render(); },
-    });
-    const slot = pro.badge;
-    if (slot && slot.parentNode) slot.parentNode.insertBefore(slot, slot.parentNode.firstChild);
+function newCollection(id) {
+  if (!isPro() && !requirePro("Bookmark collections")) return;
+  const name = (prompt("Collection name") || "").trim();
+  if (!name) return;
+  let cols = collections();
+  if (!cols[name]) cols[name] = [];
+  if (id) cols = R.addToCollection(cols, name, id);
+  save(LS.collections, cols);
+  state.collection = name;
+  render();
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, tr[data-open]");
+  if (!t) return;
+  if (t.classList.contains("tab")) return go(t.dataset.view);
+  if (t.id === "theme-toggle") return setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  if (t.id === "help-btn") return $("#help").showModal();
+  if (t.hasAttribute("data-close")) return $("#help").close();
+  if (t.dataset.unlock) return requirePro(t.dataset.unlock);
+  if (t.hasAttribute("data-script-toggle")) { state.script = state.script === "nastaliq" ? "naskh" : "nastaliq"; return render(); }
+  if (t.dataset.open) return openEntry(t.dataset.open);
+  if (t.dataset.navEntry) {
+    const list = filtered();
+    const i = list.findIndex((p) => p.id === state.current);
+    if (!list.length) return;
+    state.current = list[(i + Number(t.dataset.navEntry) + list.length) % list.length].id;
+    return render();
   }
-  try {
-    await loadData();
-  } catch (e) {
-    view.innerHTML = '<div class="empty">Could not load the proverb data. Please reload the page.</div>';
+  if (t.dataset.bookmark) return toggleBookmark(t.dataset.bookmark);
+  if (t.hasAttribute("data-new-collection")) return newCollection(t.dataset.newCollection);
+  if (t.dataset.coll) { state.collection = t.dataset.coll; return render(); }
+  if (t.dataset.uncoll) { save(LS.collections, R.removeFromCollection(collections(), state.collection, t.dataset.uncoll)); return render(); }
+  if (t.dataset.delColl) { const cols = collections(); delete cols[t.dataset.delColl]; save(LS.collections, cols); state.collection = "Bookmarks"; return render(); }
+  if (t.dataset.card) {
+    const cards = load(LS.cards, {});
+    if (!cards[t.dataset.card]) { cards[t.dataset.card] = R.newFlashcard(t.dataset.card, today()); save(LS.cards, cards); toast("Added to flashcards"); }
+    else toast("Already in flashcards");
+    return render();
+  }
+  if (t.dataset.copy) {
+    const p = byId(t.dataset.copy);
+    const text = p.fa + "\n" + p.transliteration + "\nLiteral: " + p.literal + "\nMeaning: " + p.meaning + "\nEnglish equivalent: " + p.englishEquivalent + "\nSource: " + (p.source || "");
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast("Citation copied"), () => toast("Copy failed"));
     return;
   }
-  const badge = document.getElementById("source-badge");
-  badge.textContent = state.source === "api" ? "● Live REST API" : "● Static JSON";
-  badge.classList.toggle("live", state.source === "api");
-  updateSavedCount();
-  window.addEventListener("hashchange", () => { render(); view.focus({ preventScroll: true }); window.scrollTo(0, 0); });
-  render();
-  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  if (t.hasAttribute("data-fc-reveal")) { state.cardRevealed = true; return render(); }
+  if (t.dataset.fc) {
+    const cards = load(LS.cards, {});
+    cards[state.cardCurrent] = R.reviewFlashcard(cards[state.cardCurrent], t.dataset.fc === "1", today());
+    save(LS.cards, cards); state.cardRevealed = false; state.cardCurrent = null; return render();
   }
-}
+  if (t.hasAttribute("data-fc-dir")) { state.cardDir = state.cardDir === "fa-en" ? "en-fa" : "fa-en"; state.cardRevealed = false; return render(); }
+  if (t.dataset.fcLoad) {
+    const kind = t.dataset.fcLoad;
+    if (kind !== "free" && !isPro() && !requirePro("Full flashcard decks")) return;
+    let list = state.proverbs;
+    if (kind === "free") list = state.proverbs.slice(0, R.FREE_COUNT);
+    if (kind === "literary") list = state.proverbs.filter((p) => R.registerOf(p) === "literary");
+    if (kind === "collection") list = (collections()[state.collection] || []).map(byId).filter(Boolean);
+    const cards = load(LS.cards, {});
+    list.forEach((p) => { if (!cards[p.id]) cards[p.id] = R.newFlashcard(p.id, today()); });
+    save(LS.cards, cards); toast("Deck updated"); return render();
+  }
+  if (t.hasAttribute("data-fc-reset")) { save(LS.cards, {}); state.cardCurrent = null; return render(); }
+  if (t.dataset.exportColl) {
+    if (!isPro() && !requirePro("Collection export")) return;
+    const items = (collections()[state.collection] || []).map(byId).filter(Boolean);
+    if (t.dataset.exportColl === "md") download("persian-collection.md", R.exportMarkdown(items, state.collection), "text/markdown");
+    else download("persian-collection.csv", R.exportCsv(items), "text/csv");
+    return;
+  }
+  if (t.dataset.export) {
+    if (!isPro() && !requirePro("Reference export")) return;
+    const list = exportList();
+    if (t.dataset.export === "md") download("persian-proverb-reference.md", R.exportMarkdown(list), "text/markdown");
+    if (t.dataset.export === "csv") download("persian-proverb-reference.csv", R.exportCsv(list), "text/csv");
+    if (t.dataset.export === "json") download("persian-proverb-reference.json", R.exportJson(list), "application/json");
+    if (t.dataset.export === "print") window.print();
+  }
+});
 
-main();
+function rerenderKeep(id) { const el = $("#" + id); const pos = el ? el.selectionStart : null; render(); const n = $("#" + id); if (n) { n.focus(); if (pos != null && n.setSelectionRange) n.setSelectionRange(pos, pos); } }
+document.addEventListener("input", (e) => {
+  if (e.target.id === "q") { state.q = e.target.value; rerenderKeep("q"); }
+  if (e.target.dataset && e.target.dataset.note) { const notes = load(LS.notes, {}); notes[e.target.dataset.note] = e.target.value; save(LS.notes, notes); }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.id === "theme") { state.theme = t.value; render(); }
+  if (t.id === "register") { state.register = t.value; render(); }
+  if (t.id === "source") { state.source = t.value; render(); }
+  if (t.id === "sort") { state.sort = t.value; render(); }
+  if (t.id === "bm-collection") { state.collection = t.value; render(); }
+  if (t.id === "export-scope") { state.exportScope = t.value; render(); }
+});
+
+document.addEventListener("keydown", (e) => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if (e.key === "Escape" && typing) { document.activeElement.blur(); return; }
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[1-5]$/.test(e.key)) return go(VIEWS[Number(e.key) - 1]);
+  if (e.key === "/") { e.preventDefault(); if (!$("#q")) go("reference"); setTimeout(() => $("#q") && $("#q").focus(), 0); return; }
+  if (e.key === "?") return $("#help").showModal();
+  if (e.key === "d" || e.key === "D") return setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  if (state.view === "reference" && (e.key === "j" || e.key === "k")) {
+    const list = filtered(); const i = list.findIndex((p) => p.id === state.current);
+    if (list.length) { state.current = list[(i + (e.key === "j" ? 1 : -1) + list.length) % list.length].id; render(); }
+  }
+  if (state.view === "reference" && (e.key === "b" || e.key === "B") && state.current) toggleBookmark(state.current);
+  if (state.view === "flashcards" && e.key === " " && !state.cardRevealed) { e.preventDefault(); state.cardRevealed = true; render(); }
+});
+
+async function start() {
+  let theme = "dark";
+  try { theme = localStorage.getItem(LS.theme) || "dark"; } catch {}
+  setTheme(theme);
+  const [pd, td] = await Promise.all([fetch("data/proverbs.json").then((r) => r.json()), fetch("data/themes.json").then((r) => r.json())]);
+  state.proverbs = pd.proverbs || pd;
+  state.themes = td.themes || td;
+  state.current = state.proverbs[0].id;
+  if (window.ClayFolksPro && window.ClayFolksProConfig) {
+    const cfg = window.ClayFolksProConfig;
+    state.pro = window.ClayFolksPro.init({
+      app: cfg.slug, buyAppUrl: cfg.buyAppUrl, buyBundleUrl: cfg.buyBundleUrl, buyAllUrl: cfg.buyAllUrl, mount: "#pro-slot",
+      freeLabel: "Free tier · " + R.FREE_COUNT + " of " + state.proverbs.length + " entries",
+      onChange: function () { render(); },
+    });
+  }
+  go(location.hash.slice(1) || "reference");
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+start().catch((err) => { $("#main").innerHTML = '<div class="view"><p>Could not load the reference: ' + esc(err.message) + "</p></div>"; });

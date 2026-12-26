@@ -1,7 +1,7 @@
 {
   "name": "Persian Proverb Atlas",
   "short_name": "Proverb Atlas",
-  "description": "Interactive Persian proverbs explorer with Farsi script, transliteration, literal vs. real meaning, and English equivalents. Made by Farbod Yekta.",
+  "description": "Bilingual reference studio for Persian proverbs, classical verse and everyday idioms with transliteration, literal and idiomatic English, usage notes, collections and flashcards Made by Farbod Yekta.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
