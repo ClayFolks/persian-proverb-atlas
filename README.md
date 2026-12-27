@@ -21,9 +21,9 @@ The content focuses on secular classical Persian wisdom, poetry, everyday idioms
 
 The app always opens on a free tier. A license key unlocks Pro.
 
-**Free:** search, filters and the index across all 65 entries; complete reference entries for 16 entries; flashcards for the free entries.
+**Free:** search, filters and the index across all 150 entries; complete reference entries for 16 entries; flashcards for the free entries.
 
-**Pro:** complete reference entries for all 65 entries; bookmark collections and personal notes; full flashcard decks (literary verse, full atlas, collections); Markdown, CSV, JSON and printable exports.
+**Pro:** complete reference entries for all 150 entries; bookmark collections and personal notes; full flashcard decks (literary verse, full atlas, collections); Markdown, CSV, JSON and printable exports.
 
 - [$4.99 App Pro License](https://payhip.com/b/AWo5R)
 - [Bundle 2](https://payhip.com/b/SZ2GI)
@@ -47,7 +47,7 @@ To activate, click **Unlock Pro** and paste the license key from your Payhip dow
 
 - **Languages:** HTML5, CSS3, JavaScript (ES modules), JSON data, Node.js (REST API and tests)
 - **Frontend:** semantic HTML, CSS custom properties, Vazirmatn and Noto Nastaliq Urdu web fonts for Persian typography, localStorage, service worker + web manifest (installable PWA)
-- **Data:** data/proverbs.json (65 entries), data/themes.json, static JSON API files in web/api/
+- **Data:** data/proverbs.json (150 entries), data/themes.json, static JSON API files in web/api/
 - **Backend:** Node.js REST API (api/server.js)
 - **Mobile:** React Native (Expo) companion app in mobile/
 - **Tests:** Node.js built-in test runner (node --test)

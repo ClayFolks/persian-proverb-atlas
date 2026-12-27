@@ -1,0 +1,18 @@
+{
+  "id": "shab-deraz-ast-o-ghalandar",
+  "fa": "شب دراز است و قلندر بیدار",
+  "transliteration": "shab derāz ast-o ghalandar bidār",
+  "literal": "The night is long and the wanderer is awake.",
+  "meaning": "There is still plenty of time ahead; don't rush or assume the story is finished yet.",
+  "englishEquivalent": "The night is still young.",
+  "example": {
+    "fa": "هنوز وقت داریم برای حلش؛ شب دراز است و قلندر بیدار.",
+    "en": "We still have time to sort it out; the night is long and the wanderer is awake."
+  },
+  "themes": [
+    "patience",
+    "hope"
+  ],
+  "source": "Folk saying",
+  "note": "A ghalandar was a free-spirited wandering dervish who kept vigil through the night; here the phrase expresses calm patience."
+}

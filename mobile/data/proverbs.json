@@ -1,7 +1,7 @@
 {
   "title": "Persian Proverb Atlas",
   "language": "fa",
-  "count": 65,
+  "count": 150,
   "fields": {
     "id": "Stable slug used in URLs and API paths",
     "fa": "The proverb in Persian script (right to left)",
@@ -1230,6 +1230,1596 @@
       ],
       "source": "Folk saying",
       "note": ""
+    },
+    {
+      "id": "ab-dar-havan-kubidan",
+      "fa": "آب در هاون کوبیدن",
+      "transliteration": "āb dar hāvan kubidan",
+      "literal": "Pounding water in a mortar.",
+      "meaning": "Spending time and energy on a completely futile effort.",
+      "englishEquivalent": "Flogging a dead horse. / Pushing water uphill.",
+      "example": {
+        "fa": "بحث کردن با کسی که گوش نمی‌دهد، آب در هاون کوبیدن است.",
+        "en": "Arguing with someone who won't listen is pounding water in a mortar."
+      },
+      "themes": [
+        "effort",
+        "wisdom",
+        "humor"
+      ],
+      "source": "Folk saying",
+      "note": "A brass or stone mortar (hāvan) was a staple in every Persian kitchen, making the image of pounding water instantly comic."
+    },
+    {
+      "id": "ab-ke-yek-ja-bemanad",
+      "fa": "آب که یک جا بماند، می‌گندد",
+      "transliteration": "āb ke yek jā bemanad, migandad",
+      "literal": "Water that stays in one place goes stale.",
+      "meaning": "Stagnation breeds decay; people, skills, and ideas need movement and renewal.",
+      "englishEquivalent": "A rolling stone gathers no moss. / Use it or lose it.",
+      "example": {
+        "fa": "همیشه یاد بگیر و حرکت کن؛ آب که یک جا بماند، می‌گندد.",
+        "en": "Keep learning and moving; stagnant water goes stale."
+      },
+      "themes": [
+        "effort",
+        "wisdom",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "Often quoted to encourage travel, continuing education, or changing a stale routine."
+    },
+    {
+      "id": "atash-ke-gereft",
+      "fa": "آتش که گرفت، تر و خشک با هم می‌سوزند",
+      "transliteration": "ātash ke gereft, tar-o-khoshk bā ham misuzand",
+      "literal": "When fire catches, wet and dry burn together.",
+      "meaning": "When a crisis or conflict erupts, innocent bystanders suffer alongside the guilty.",
+      "englishEquivalent": "When elephants fight, the grass gets trampled.",
+      "example": {
+        "fa": "دعوا را ادامه نده؛ آتش که گرفت، تر و خشک با هم می‌سوزند.",
+        "en": "Don't escalate the feud; when fire breaks out, wet and dry burn together."
+      },
+      "themes": [
+        "caution",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "A warning against letting anger or recklessness grow into a disaster nobody can contain."
+    },
+    {
+      "id": "az-houl-e-halim",
+      "fa": "از هول حلیم افتاد توی دیگ",
+      "transliteration": "az howl-e halim oftād tu-ye dig",
+      "literal": "In eagerness for halim, he fell into the cauldron.",
+      "meaning": "Excessive haste or greed makes you ruin the very thing you were rushing for.",
+      "englishEquivalent": "Haste makes waste.",
+      "example": {
+        "fa": "آن‌قدر عجله کرد که قرارداد را نخوانده امضا زد؛ از هول حلیم افتاد توی دیگ.",
+        "en": "He rushed so much he signed without reading; in his haste for halim, he fell into the pot."
+      },
+      "themes": [
+        "humor",
+        "caution",
+        "patience"
+      ],
+      "source": "Folk saying",
+      "note": "Halim is a beloved slow-cooked wheat-and-meat porridge served piping hot at dawn, especially on winter mornings."
+    },
+    {
+      "id": "az-shotor-porsidand",
+      "fa": "از شتر پرسیدند گردنت چرا کج است، گفت کجایم راست است؟",
+      "transliteration": "az shotor porsidand gardanat cherā kaj ast, goft kojāyam rāst ast?",
+      "literal": "They asked the camel why its neck is crooked; it replied, 'What part of me is straight?'",
+      "meaning": "When an entire system or situation is flawed, pointing out one small fault misses the bigger picture.",
+      "englishEquivalent": "That's the least of its problems.",
+      "example": {
+        "fa": "می‌پرسی چرا گزارش امروز دیر شد؟ از شتر پرسیدند گردنت چرا کج است، گفت کجایم راست است!",
+        "en": "Asking why today's report is late? Ask the camel why its neck is crooked."
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "appearances"
+      ],
+      "source": "Folk saying",
+      "note": "A classic dry-witted reply used whenever someone critiques a minor symptom of a much deeper mess."
+    },
+    {
+      "id": "az-in-gush-migirad",
+      "fa": "از این گوش می‌گیرد، از آن گوش در می‌کند",
+      "transliteration": "az in gush migirad, az ān gush dar mikonad",
+      "literal": "Takes it in through this ear and lets it out through that ear.",
+      "meaning": "Listening politely without paying attention or acting on advice.",
+      "englishEquivalent": "In one ear and out the other.",
+      "example": {
+        "fa": "صد بار گفتم کلید را سر جایش بگذار، ولی از این گوش می‌گیرد و از آن گوش در می‌کند.",
+        "en": "I told him a hundred times to put the key back, but it goes in one ear and out the other."
+      },
+      "themes": [
+        "speech",
+        "humor",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "Used affectionately or exasperatedly for someone who ignores repeated reminders."
+    },
+    {
+      "id": "aftab-posht-e-abr",
+      "fa": "آفتاب پشت ابر نمی‌ماند",
+      "transliteration": "āftāb posht-e abr nemimānad",
+      "literal": "The sun does not stay behind a cloud.",
+      "meaning": "Truth, talent, or merit cannot be hidden forever; it eventually comes to light.",
+      "englishEquivalent": "Truth will out.",
+      "example": {
+        "fa": "نگران شایعه‌ها نباش؛ آفتاب پشت ابر نمی‌ماند.",
+        "en": "Don't worry about the rumors; the sun doesn't stay behind a cloud."
+      },
+      "themes": [
+        "honesty",
+        "hope",
+        "patience"
+      ],
+      "source": "Folk saying",
+      "note": "Offers comfort when someone is unfairly blamed or overlooked."
+    },
+    {
+      "id": "ab-e-rafte-be-juy",
+      "fa": "آب رفته به جوی بازنمی‌گردد",
+      "transliteration": "āb-e rafte be juy bāz-nemigardad",
+      "literal": "Water that has flowed away does not return to the stream.",
+      "meaning": "Lost time, broken trust, or past opportunities cannot be undone.",
+      "englishEquivalent": "You can't unring a bell. / Water under the bridge.",
+      "example": {
+        "fa": "فرصت را از دست نده؛ آب رفته به جوی بازنمی‌گردد.",
+        "en": "Don't waste the chance; water that has flowed away does not return to the stream."
+      },
+      "themes": [
+        "wisdom",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Refers to the traditional irrigation channels (juy) that carried mountain snowmelt through Persian gardens and towns."
+    },
+    {
+      "id": "ab-e-zire-kah",
+      "fa": "آب زیر کاه است",
+      "transliteration": "āb-e zir-e kāh ast",
+      "literal": "It is water beneath the straw.",
+      "meaning": "A quiet, harmless-looking person who is secretly scheming or far craftier than they appear.",
+      "englishEquivalent": "Still waters run deep. / A wolf in sheep's clothing.",
+      "example": {
+        "fa": "فریب سکوتش را نخور؛ خیلی آب زیر کاه است.",
+        "en": "Don't be fooled by his quiet manner; he is water under the straw."
+      },
+      "themes": [
+        "appearances",
+        "caution",
+        "honesty"
+      ],
+      "source": "Folk saying",
+      "note": "Straw floating over a ditch hides the current running underneath until someone steps in."
+    },
+    {
+      "id": "ab-az-sarcheshme-gel-alud",
+      "fa": "آب از سرچشمه گل‌آلود است",
+      "transliteration": "āb az sarcheshme gel-ālud ast",
+      "literal": "The water is muddy from the source.",
+      "meaning": "The problem starts at the very top, so fixing surface details won't solve it.",
+      "englishEquivalent": "A fish rots from the head down.",
+      "example": {
+        "fa": "تقصیر کارمندان نیست؛ آب از سرچشمه گل‌آلود است.",
+        "en": "It's not the staff's fault; the water is muddy from the spring."
+      },
+      "themes": [
+        "wisdom",
+        "honesty"
+      ],
+      "source": "Folk saying",
+      "note": "Used when leadership or foundational design is the true cause of ongoing trouble."
+    },
+    {
+      "id": "adam-e-khosh-moamele",
+      "fa": "آدم خوش‌معامله شریک مال مردم است",
+      "transliteration": "ādam-e khosh-mo'āmele sharik-e māl-e mardom ast",
+      "literal": "A fair dealer is a partner in everyone's wealth.",
+      "meaning": "People gladly trust, lend to, and do business with someone known for keeping their word.",
+      "englishEquivalent": "Honesty is the best policy. / A good name is better than riches.",
+      "example": {
+        "fa": "قرضش را همیشه سر وقت پس می‌دهد؛ آدم خوش‌معامله شریک مال مردم است.",
+        "en": "She always pays back on time; a fair dealer has everyone's trust."
+      },
+      "themes": [
+        "honesty",
+        "everyday-life",
+        "friendship"
+      ],
+      "source": "Folk saying",
+      "note": "A bazaar maxim reflecting how reputation served as the strongest currency in Persian trade."
+    },
+    {
+      "id": "ash-e-kashk-e-khale",
+      "fa": "آش کشک خاله‌ات است، بخوری پایت است، نخوری پایت است",
+      "transliteration": "āsh-e kashk-e khāle-at ast, bekhori pāyat ast, nakhori pāyat ast",
+      "literal": "It's your aunt's kashk soup: eat it and it's on your account, don't eat it and it's still on your account.",
+      "meaning": "A situation you have no real choice in—you're stuck with the obligation either way.",
+      "englishEquivalent": "Take it or leave it—you're paying either way.",
+      "example": {
+        "fa": "این قانون برای همه است؛ آش کشک خاله‌ات است، بخوری پایت است، نخوری پایت است.",
+        "en": "This rule applies to everyone; it's your aunt's soup whether you eat it or not."
+      },
+      "themes": [
+        "humor",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "Āsh-e kashk is a hearty herb-and-whey soup; the proverb playfully captures unavoidable family or bureaucratic obligations."
+    },
+    {
+      "id": "an-ra-ke-hesab-pak",
+      "fa": "آن را که حساب پاک است، از محاسبه چه باک است؟",
+      "transliteration": "ān rā ke hesāb pāk ast, az mohāsebe che bāk ast?",
+      "literal": "For one whose ledger is clean, what fear is there of an audit?",
+      "meaning": "Someone who has acted honestly has nothing to fear from scrutiny or questions.",
+      "englishEquivalent": "A clear conscience fears no accusation.",
+      "example": {
+        "fa": "همهٔ مدارک را با خیال راحت ارائه داد؛ آن را که حساب پاک است، از محاسبه چه باک است.",
+        "en": "She presented all the records calmly; a clean ledger fears no audit."
+      },
+      "themes": [
+        "honesty",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Rhyming pāk (clean) and bāk (fear) gives this proverb a crisp, memorable ring in Persian."
+    },
+    {
+      "id": "avaze-dohol",
+      "fa": "آواز دهل شنیدن از دور خوش است",
+      "transliteration": "āvāz-e dohol shenidan az dur khosh ast",
+      "literal": "The sound of a drum is pleasant to hear from afar.",
+      "meaning": "Many things look glamorous or exciting from a distance, but feel harsh or exhausting up close.",
+      "englishEquivalent": "Distance lends enchantment to the view.",
+      "example": {
+        "fa": "زندگی در شهرهای بزرگ از دور جذاب است؛ آواز دهل شنیدن از دور خوش است.",
+        "en": "Big-city life looks glamorous from afar; the drum sounds sweeter at a distance."
+      },
+      "themes": [
+        "appearances",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "The dohol is a large double-headed folk drum whose booming beat carries across valleys but can be deafening right beside it."
+    },
+    {
+      "id": "be-marg-begir",
+      "fa": "به مرگ بگیر تا به تب راضی شود",
+      "transliteration": "be marg begir tā be tab rāzi shavad",
+      "literal": "Threaten with death so they will settle for a fever.",
+      "meaning": "Ask for or warn of something extreme so the other person gladly accepts a milder outcome.",
+      "englishEquivalent": "Ask for the moon to get half of it.",
+      "example": {
+        "fa": "اول قیمت خیلی بالایی گفت تا بعد به تخفیف کوچک راضی شوند؛ به مرگ بگیر تا به تب راضی شود.",
+        "en": "He quoted an outrageous price first so they'd welcome a small cut; threaten death to settle for a fever."
+      },
+      "themes": [
+        "humor",
+        "caution",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "A wry observation about bargaining tactics and anchoring in negotiations."
+    },
+    {
+      "id": "ba-panbe-sar-boridan",
+      "fa": "با پنبه سر بریدن",
+      "transliteration": "bā panbe sar boridan",
+      "literal": "To behead with cotton.",
+      "meaning": "To harm, outmaneuver, or criticize someone while maintaining a soft, polite exterior.",
+      "englishEquivalent": "An iron fist in a velvet glove. / Killing with kindness.",
+      "example": {
+        "fa": "با لبخند و ادب تمام پیشنهادش را رد کرد؛ واقعاً با پنبه سر می‌برد.",
+        "en": "She rejected his proposal with total politeness and a smile—truly cutting with cotton."
+      },
+      "themes": [
+        "appearances",
+        "speech",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Describes diplomatic ruthlessness where gentle words mask a devastating blow."
+    },
+    {
+      "id": "ba-har-dasti-bedehi",
+      "fa": "با هر دستی بدهی، با همان دست پس می‌گیری",
+      "transliteration": "bā har dasti bedehi, bā hamān dast pas migiri",
+      "literal": "With whichever hand you give, with that same hand you receive back.",
+      "meaning": "People treat you according to the generosity or stinginess you show them.",
+      "englishEquivalent": "What goes around comes around.",
+      "example": {
+        "fa": "اگر امروز به همسایه‌ات کمک کنی، فردا کنارت می‌ایستد؛ با هر دستی بدهی، با همان دست پس می‌گیری.",
+        "en": "Help your neighbor today and they'll stand by you tomorrow; you receive with the hand you give."
+      },
+      "themes": [
+        "friendship",
+        "honesty",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "A practical reminder of reciprocity in friendship, family, and trade."
+    },
+    {
+      "id": "ba-mah-neshini",
+      "fa": "با ماه نشینی ماه شوی، با دیگ نشینی سیاه شوی",
+      "transliteration": "bā māh neshini māh shavi, bā dig neshini siāh shavi",
+      "literal": "Sit with the moon and you become bright; sit with a pot and you turn black.",
+      "meaning": "Your character is shaped by the people you choose to spend time with.",
+      "englishEquivalent": "Tell me who your friends are and I'll tell you who you are.",
+      "example": {
+        "fa": "در انتخاب هم‌صحبت دقت کن؛ با ماه نشینی ماه شوی، با دیگ نشینی سیاه شوی.",
+        "en": "Choose your companions carefully; sit with the moon and you shine, sit with a soot-black pot and you darken."
+      },
+      "themes": [
+        "friendship",
+        "wisdom",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Traditional cooking pots over wood fires were coated in soot, creating a vivid contrast with moonlight."
+    },
+    {
+      "id": "boz-dar-gham-e-jan",
+      "fa": "بز در غم جان است و قصاب در پی پیه",
+      "transliteration": "boz dar gham-e jān ast-o ghassāb dar pey-e pih",
+      "literal": "The goat is worried for its life while the butcher is looking for fat.",
+      "meaning": "Two people in the same situation can have completely mismatched priorities.",
+      "englishEquivalent": "What's play to one is life and death to another.",
+      "example": {
+        "fa": "ما نگران ماندن تیم بودیم و او فقط به ظاهر اسلایدها فکر می‌کرد؛ بز در غم جان است و قصاب در پی پیه.",
+        "en": "We were trying to save the team while he obsessed over slide fonts; the goat fears for its life while the butcher checks the fat."
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Used with dark humor when someone focuses on a trivial benefit during someone else's crisis."
+    },
+    {
+      "id": "be-roubah-goftand",
+      "fa": "به روباه گفتند شاهدت کیست، گفت دمم",
+      "transliteration": "be rubāh goftand shāhedat kist, goft domam",
+      "literal": "They asked the fox, 'Who is your witness?' It said, 'My tail.'",
+      "meaning": "Calling on a biased ally or yourself to vouch for your own claim proves nothing.",
+      "englishEquivalent": "Asking the fox to vouch for the fox.",
+      "example": {
+        "fa": "برای دفاع از خودش فقط حرف شریکش را آورد؛ به روباه گفتند شاهدت کیست، گفت دمم.",
+        "en": "To defend himself he only cited his own partner; the fox's witness is its own tail."
+      },
+      "themes": [
+        "humor",
+        "honesty",
+        "appearances"
+      ],
+      "source": "Folk saying",
+      "note": "A favorite courtroom and everyday quip when someone offers an obviously self-serving endorsement."
+    },
+    {
+      "id": "be-dar-miguyam",
+      "fa": "به در می‌گویم که دیوار بشنود",
+      "transliteration": "be dar miguyam ke divār beshnavad",
+      "literal": "I am speaking to the door so that the wall will hear.",
+      "meaning": "Addressing a remark to one person while really intending it for someone else within earshot.",
+      "englishEquivalent": "A hint aimed over someone's shoulder.",
+      "example": {
+        "fa": "پدرش با من حرف می‌زد اما منظورش برادرم بود؛ به در می‌گفت که دیوار بشنود.",
+        "en": "His father was talking to me, though he meant my brother—speaking to the door so the wall would hear."
+      },
+      "themes": [
+        "speech",
+        "humor",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "Captures the indirectness of Persian social politeness (ta'ārof), where hints often replace blunt confrontation."
+    },
+    {
+      "id": "pa-ra-be-andaze-ye-gelim",
+      "fa": "پا را به اندازهٔ گلیمت دراز کن",
+      "transliteration": "pā rā be andāze-ye gelimat derāz kon",
+      "literal": "Stretch your legs to the length of your rug.",
+      "meaning": "Live within your means and don't take on expenses or promises you cannot sustain.",
+      "englishEquivalent": "Cut your coat according to your cloth.",
+      "example": {
+        "fa": "قبل از خرید قسطی، درآمدت را بسنج؛ پا را به اندازهٔ گلیمت دراز کن.",
+        "en": "Check your income before buying on credit; stretch your legs to fit your rug."
+      },
+      "themes": [
+        "everyday-life",
+        "caution",
+        "humility"
+      ],
+      "source": "Folk saying",
+      "note": "A gelim is a flat-woven Persian rug; stretching past its edge onto the cold floor was a literal lesson in living within limits."
+    },
+    {
+      "id": "ta-gusale-gav-shavad",
+      "fa": "تا گوساله گاو شود، دل صاحبش آب شود",
+      "transliteration": "tā gusāle gāv shavad, del-e sāhebash āb shavad",
+      "literal": "By the time the calf becomes a cow, its owner's heart will have melted away.",
+      "meaning": "Waiting for something or someone to mature takes exhausting patience.",
+      "englishEquivalent": "A watched pot never boils. / Patience wears thin.",
+      "example": {
+        "fa": "پرورش این نهال سال‌ها طول می‌کشد؛ تا گوساله گاو شود، دل صاحبش آب شود.",
+        "en": "Raising this sapling takes years; by the time the calf grows into a cow, the owner's heart melts."
+      },
+      "themes": [
+        "patience",
+        "humor",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "Often said by parents, teachers, and mentors watching slow progress with affectionate weariness."
+    },
+    {
+      "id": "ta-mar-rast-nashavad",
+      "fa": "تا مار راست نشود، به سوراخ نمی‌رود",
+      "transliteration": "tā mār rāst nashavad, be surākh nemiravad",
+      "literal": "Until a snake straightens itself, it cannot enter its hole.",
+      "meaning": "Even the craftiest person must be straight and honest to reach safety or get a job done.",
+      "englishEquivalent": "Crooked ways don't reach the goal.",
+      "example": {
+        "fa": "در مذاکره شفاف باش؛ تا مار راست نشود، به سوراخ نمی‌رود.",
+        "en": "Be straightforward in negotiations; even a snake must straighten up to enter its burrow."
+      },
+      "themes": [
+        "honesty",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Plays on the double meaning of rāst in Persian: both physically straight and morally truthful."
+    },
+    {
+      "id": "tavana-bovad-har-ke-dana",
+      "fa": "توانا بود هر که دانا بود",
+      "transliteration": "tavānā bovad har ke dānā bovad",
+      "literal": "Capable is whoever is knowledgeable.",
+      "meaning": "True strength and agency come from learning and understanding, not brute force.",
+      "englishEquivalent": "Knowledge is power.",
+      "example": {
+        "fa": "همیشه دنبال یادگیری باش؛ توانا بود هر که دانا بود.",
+        "en": "Always keep learning; capable is whoever is knowledgeable."
+      },
+      "themes": [
+        "wisdom",
+        "effort"
+      ],
+      "source": "Ferdowsi, Shahnameh",
+      "note": "One of the most famous opening verses of Ferdowsi's Shahnameh (c. 1010), engraved on schools and libraries across Iran."
+    },
+    {
+      "id": "ze-danesh-del-e-pir-borna",
+      "fa": "ز دانش دل پیر برنا بود",
+      "transliteration": "ze dānesh del-e pir bornā bovad",
+      "literal": "Through knowledge, the heart of the elder stays young.",
+      "meaning": "Curiosity and learning keep the mind vital and youthful at any age.",
+      "englishEquivalent": "You're never too old to learn.",
+      "example": {
+        "fa": "در هفتادسالگی زبان تازه یاد می‌گیرد؛ ز دانش دل پیر برنا بود.",
+        "en": "He's learning a new language at seventy; knowledge keeps an elder's heart young."
+      },
+      "themes": [
+        "wisdom",
+        "hope",
+        "effort"
+      ],
+      "source": "Ferdowsi, Shahnameh",
+      "note": "The companion hemistich to 'tavānā bovad har ke dānā bovad' in Ferdowsi's Shahnameh."
+    },
+    {
+      "id": "dar-khane-agar-kas-ast",
+      "fa": "در خانه اگر کس است، یک حرف بس است",
+      "transliteration": "dar khāne agar kas ast, yek harf bas ast",
+      "literal": "If someone is home, one word is enough.",
+      "meaning": "A perceptive person understands a brief hint; endless lecturing is unnecessary.",
+      "englishEquivalent": "A word to the wise is sufficient.",
+      "example": {
+        "fa": "نیازی به توضیح طولانی نیست؛ در خانه اگر کس است، یک حرف بس است.",
+        "en": "No need for a long speech; if anyone is home, one word is enough."
+      },
+      "themes": [
+        "speech",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Used both to praise quick comprehension and to cut short an over-explained point."
+    },
+    {
+      "id": "cheragh-pay-e-khodash",
+      "fa": "چراغ پای خودش را روشن نمی‌کند",
+      "transliteration": "cherāgh pā-ye khodash rā roshan nemikonad",
+      "literal": "A lamp does not illuminate its own base.",
+      "meaning": "Experts and helpers often overlook their own needs or their closest family while helping others.",
+      "englishEquivalent": "The cobbler's children have no shoes.",
+      "example": {
+        "fa": "به همه مشاورهٔ مالی می‌دهد ولی بودجهٔ خودش نامرتب است؛ چراغ پای خودش را روشن نمی‌کند.",
+        "en": "He gives everyone financial advice while his own budget is a mess; a lamp doesn't light its own base."
+      },
+      "themes": [
+        "humility",
+        "everyday-life",
+        "humor"
+      ],
+      "source": "Folk saying",
+      "note": "An oil lamp or candle casts light outward in a ring, leaving a dark circle directly beneath its stand."
+    },
+    {
+      "id": "chub-ra-ke-bardari",
+      "fa": "چوب را که برداری، گربه دزده حساب کارش را می‌کند",
+      "transliteration": "chub rā ke bardāri, gorbe dozde hesāb-e kārash rā mikonad",
+      "literal": "As soon as you pick up a stick, the thieving cat knows it's in trouble.",
+      "meaning": "Someone with a guilty conscience gives themselves away at the slightest general warning.",
+      "englishEquivalent": "If the shoe fits, wear it. / A guilty conscience needs no accuser.",
+      "example": {
+        "fa": "اسم کسی را نیاوردم، خودش عصبانی شد؛ چوب را که برداری، گربه دزده حساب کارش را می‌کند.",
+        "en": "I didn't name anyone and he got defensive; pick up a stick and the thieving cat knows."
+      },
+      "themes": [
+        "honesty",
+        "humor",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Used when a general remark triggers an unexpectedly defensive reaction from the culprit."
+    },
+    {
+      "id": "chizi-ke-ayan-ast",
+      "fa": "چیزی که عیان است، چه حاجت به بیان است؟",
+      "transliteration": "chizi ke ayān ast, che hājat be bayān ast?",
+      "literal": "What is plain to see, what need is there to state it?",
+      "meaning": "Obvious facts speak for themselves and need no lengthy defense or boasting.",
+      "englishEquivalent": "It goes without saying. / Actions speak louder than words.",
+      "example": {
+        "fa": "کیفیت کارشان در نتیجه پیداست؛ چیزی که عیان است، چه حاجت به بیان است.",
+        "en": "The quality of their work shows in the result; what's obvious needs no explaining."
+      },
+      "themes": [
+        "speech",
+        "appearances",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "The internal rhyme of ayān (evident) and bayān (explanation) makes it a staple of Persian conversation."
+    },
+    {
+      "id": "harf-e-rast-az-bache",
+      "fa": "حرف راست را باید از بچه شنید",
+      "transliteration": "harf-e rāst rā bāyad az bache shenid",
+      "literal": "You should hear the honest truth from a child.",
+      "meaning": "Children speak candidly before they learn social flattery or strategic silence.",
+      "englishEquivalent": "Out of the mouths of babes.",
+      "example": {
+        "fa": "بچه بی‌ملاحظه گفت غذا شور است؛ حرف راست را باید از بچه شنید.",
+        "en": "The child blurted out that the food was salty; you hear the truth from a child."
+      },
+      "themes": [
+        "honesty",
+        "speech",
+        "humor"
+      ],
+      "source": "Folk saying",
+      "note": "Usually quoted with a laugh after a child breaks polite adult pretense."
+    },
+    {
+      "id": "zaban-e-khosh-mar",
+      "fa": "زبان خوش مار را از سوراخ بیرون می‌آورد",
+      "transliteration": "zabān-e khosh mār rā az surākh birun miāvarad",
+      "literal": "A kind tongue draws a snake out of its hole.",
+      "meaning": "Gentle, respectful speech persuades even the most stubborn or hostile person.",
+      "englishEquivalent": "You catch more flies with honey than with vinegar.",
+      "example": {
+        "fa": "با داد زدن چیزی حل نمی‌شود؛ زبان خوش مار را از سوراخ بیرون می‌آورد.",
+        "en": "Shouting won't solve it; a kind tongue coaxes even a snake from its burrow."
+      },
+      "themes": [
+        "speech",
+        "wisdom",
+        "friendship"
+      ],
+      "source": "Folk saying",
+      "note": "A cornerstone of Persian conversational etiquette, contrasting sharply with the proverb about a sharp tongue."
+    },
+    {
+      "id": "khorus-e-bi-mahal",
+      "fa": "خروس بی‌محل است",
+      "transliteration": "khorus-e bi-mahal ast",
+      "literal": "It is an untimely rooster.",
+      "meaning": "Someone who speaks up or arrives at the worst possible moment.",
+      "englishEquivalent": "Speaking out of turn. / Bad timing.",
+      "example": {
+        "fa": "درست وسط جلسهٔ جدی شوخی بی‌ربط کرد؛ مثل خروس بی‌محل.",
+        "en": "He cracked an off-topic joke right in the middle of a serious meeting—like a rooster crowing at midnight."
+      },
+      "themes": [
+        "speech",
+        "humor",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "A rooster crowing out of season or at the wrong hour was traditionally considered a nuisance in village life."
+    },
+    {
+      "id": "khun-ra-ba-khun",
+      "fa": "خون را با خون نمی‌شویند",
+      "transliteration": "khun rā bā khun nemishuyand",
+      "literal": "You do not wash blood with blood.",
+      "meaning": "Answering harm with revenge only deepens the stain; cycles of retaliation never cleanse a wrong.",
+      "englishEquivalent": "Two wrongs don't make a right.",
+      "example": {
+        "fa": "تلافی کردن فقط درد را بیشتر می‌کند؛ خون را با خون نمی‌شویند.",
+        "en": "Retaliating only adds more pain; you don't wash blood with blood."
+      },
+      "themes": [
+        "wisdom",
+        "patience"
+      ],
+      "source": "Folk saying",
+      "note": "Invoked in disputes to urge reconciliation instead of escalating vengeance."
+    },
+    {
+      "id": "dast-dast-ra-mishuyad",
+      "fa": "دست دست را می‌شوید، هر دو برمی‌گردند صورت را می‌شویند",
+      "transliteration": "dast dast rā mishuyad, har do bar-migardand surat rā mishuyand",
+      "literal": "One hand washes the other, and together they wash the face.",
+      "meaning": "Mutual help strengthens both sides and accomplishes something neither could do alone.",
+      "englishEquivalent": "One hand washes the other.",
+      "example": {
+        "fa": "در کار تیمی به هم کمک کنید؛ دست دست را می‌شوید و هر دو صورت را می‌شویند.",
+        "en": "Support each other in teamwork; one hand washes the other, and both wash the face."
+      },
+      "themes": [
+        "friendship",
+        "effort"
+      ],
+      "source": "Folk saying",
+      "note": "A warm, everyday metaphor for reciprocity and shared dignity."
+    },
+    {
+      "id": "derakht-har-che-por-bar-tar",
+      "fa": "درخت هر چه پربارتر، سر به زیرتر",
+      "transliteration": "derakht har che por-bār-tar, sar-be-zir-tar",
+      "literal": "The more fruit a tree bears, the lower it bows its head.",
+      "meaning": "Truly wise, accomplished people are humble; empty bragging belongs to those with little to show.",
+      "englishEquivalent": "The boughs that bear most hang lowest.",
+      "example": {
+        "fa": "استاد با آن همه دانش چقدر متواضع است؛ درخت هر چه پربارتر، سر به زیرتر.",
+        "en": "How modest the professor is despite all her knowledge; the heavier the fruit, the lower the branch bows."
+      },
+      "themes": [
+        "humility",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Orchard imagery from Iran's fruit-growing valleys, pairing abundance with quiet modesty."
+    },
+    {
+      "id": "del-be-del-rah-darad",
+      "fa": "دل به دل راه دارد",
+      "transliteration": "del be del rāh dārad",
+      "literal": "There is a path from heart to heart.",
+      "meaning": "Deep affection or intuition connects two people even across distance or silence.",
+      "englishEquivalent": "Great minds think alike. / Hearts speak to hearts.",
+      "example": {
+        "fa": "درست همان لحظه که به یادت افتادم زنگ زدی؛ دل به دل راه دارد.",
+        "en": "You called the very moment I thought of you; heart has a path to heart."
+      },
+      "themes": [
+        "friendship",
+        "hope"
+      ],
+      "source": "Folk saying",
+      "note": "One of the warmest everyday expressions in Persian, spoken whenever two people feel the same thing at once."
+    },
+    {
+      "id": "dust-an-bashad",
+      "fa": "دوست آن باشد که گیرد دست دوست، در پریشان‌حالی و درماندگی",
+      "transliteration": "dust ān bāshad ke girad dast-e dust, dar parishān-hāli-o darmāndegi",
+      "literal": "A friend is one who takes a friend's hand in distress and helplessness.",
+      "meaning": "True friendship is proven in hard times, not when everything is easy.",
+      "englishEquivalent": "A friend in need is a friend indeed.",
+      "example": {
+        "fa": "در روزهای سخت تنها کسی بود که کنارم ماند؛ دوست آن باشد که گیرد دست دوست.",
+        "en": "In tough days she was the only one who stayed by me; a true friend takes your hand in distress."
+      },
+      "themes": [
+        "friendship",
+        "honesty"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "A beloved couplet from Saadi's Golestan, widely memorized by Persian speakers."
+    },
+    {
+      "id": "doshman-e-dana",
+      "fa": "دشمن دانا به از دوست نادان",
+      "transliteration": "doshman-e dānā beh az dust-e nādān",
+      "literal": "A wise enemy is better than a foolish friend.",
+      "meaning": "An intelligent rival acts predictably and sharpens you, whereas a careless ally can ruin you by accident.",
+      "englishEquivalent": "Better a wise enemy than a foolish friend.",
+      "example": {
+        "fa": "نیتش خوب بود اما همه‌چیز را لو داد؛ دشمن دانا به از دوست نادان.",
+        "en": "He meant well but gave everything away; a wise enemy is better than a foolish friend."
+      },
+      "themes": [
+        "friendship",
+        "wisdom",
+        "caution"
+      ],
+      "source": "Folk saying, linked to Saadi",
+      "note": "Often illustrated by the classic tale of the loyal bear that swatted a fly off its sleeping friend's face with a boulder."
+    },
+    {
+      "id": "do-pa-dar-yek-kafsh",
+      "fa": "دو پا را در یک کفش کردن",
+      "transliteration": "do pā rā dar yek kafsh kardan",
+      "literal": "To put both feet into one shoe.",
+      "meaning": "To dig in your heels stubbornly and refuse any compromise.",
+      "englishEquivalent": "Digging one's heels in.",
+      "example": {
+        "fa": "دو پایش را در یک کفش کرده که همین امروز باید سفر برویم.",
+        "en": "He's put both feet in one shoe insisting we must leave on the trip today."
+      },
+      "themes": [
+        "humor",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "An unmistakable comic image of obstinacy."
+    },
+    {
+      "id": "do-hendevane-ba-yek-dast",
+      "fa": "با یک دست نمی‌شود دو هندوانه برداشت",
+      "transliteration": "bā yek dast nemishavad do hendevāne bardāsht",
+      "literal": "You cannot pick up two watermelons with one hand.",
+      "meaning": "Trying to juggle too many major commitments at once causes you to drop them all.",
+      "englishEquivalent": "Don't bite off more than you can chew. / You can't chase two hares.",
+      "example": {
+        "fa": "یا روی درس تمرکز کن یا روی پروژهٔ تازه؛ با یک دست نمی‌شود دو هندوانه برداشت.",
+        "en": "Focus on your studies or the new project; you can't hold two watermelons in one hand."
+      },
+      "themes": [
+        "effort",
+        "wisdom",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "A favorite reminder to prioritize when overcommitting."
+    },
+    {
+      "id": "dozd-e-nashi-be-kahdan",
+      "fa": "دزد ناشی به کاهدان می‌زند",
+      "transliteration": "dozd-e nāshi be kāhdān mizanad",
+      "literal": "A clumsy thief breaks into the hayloft.",
+      "meaning": "An inexperienced schemer goes after the wrong target and gets nothing for the risk.",
+      "englishEquivalent": "Barking up the wrong tree.",
+      "example": {
+        "fa": "فکر کرد رمز مهمی پیدا کرده، در حالی که فایل نمونه بود؛ دزد ناشی به کاهدان می‌زند.",
+        "en": "He thought he found a secret file when it was just a sample; an amateur thief raids the hayloft."
+      },
+      "themes": [
+        "humor",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "In village compounds, breaking into the straw barn instead of the storeroom was the height of amateurishness."
+    },
+    {
+      "id": "dorugh-gu-hafeze-nadarad",
+      "fa": "دروغگو حافظه ندارد",
+      "transliteration": "dorugh-gu hāfeze nadārad",
+      "literal": "A liar has no memory.",
+      "meaning": "Fabrications eventually contradict each other because it is hard to remember every invented detail.",
+      "englishEquivalent": "A liar needs a good memory.",
+      "example": {
+        "fa": "دیروز داستان دیگری گفت و امروز یادش رفت؛ دروغگو حافظه ندارد.",
+        "en": "Yesterday he told a different story and today he forgot; a liar has no memory."
+      },
+      "themes": [
+        "honesty",
+        "speech",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "A sharp reminder that truthfulness is far simpler to maintain than deception."
+    },
+    {
+      "id": "dorugh-e-maslahat-amiz",
+      "fa": "دروغ مصلحت‌آمیز به از راست فتنه‌انگیز",
+      "transliteration": "dorugh-e maslahat-āmiz beh az rāst-e fetne-angiz",
+      "literal": "A well-meaning white lie is better than a truth that stirs up strife.",
+      "meaning": "Tact and compassion sometimes matter more than brutal, unnecessary bluntness.",
+      "englishEquivalent": "A kind white lie beats a cruel truth.",
+      "example": {
+        "fa": "برای جلوگیری از دعوای بی‌فایده موضوع را آرام کرد؛ دروغ مصلحت‌آمیز به از راست فتنه‌انگیز.",
+        "en": "She smoothed things over to prevent a pointless fight; a tactful fib beats a destructive truth."
+      },
+      "themes": [
+        "speech",
+        "wisdom"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "From the very first story of Saadi's Golestan, where a vizier softens a prisoner's harsh words to save a life."
+    },
+    {
+      "id": "dig-be-dig-miguyad",
+      "fa": "دیگ به دیگ می‌گوید رویت سیاه است",
+      "transliteration": "dig be dig miguyad ruyat siāh ast",
+      "literal": "The pot tells the pot, 'Your face is black.'",
+      "meaning": "Criticizing someone else for a flaw you yourself share.",
+      "englishEquivalent": "The pot calling the kettle black.",
+      "example": {
+        "fa": "خودش همیشه دیر می‌آید و به من ایراد می‌گیرد؛ دیگ به دیگ می‌گوید رویت سیاه است.",
+        "en": "He's always late himself yet complains about me; the pot calls the pot black-faced."
+      },
+      "themes": [
+        "humility",
+        "humor",
+        "appearances"
+      ],
+      "source": "Folk saying",
+      "note": "In Persian, the fuller humorous continuation adds: 'and the tripod (se-pāye) says, bravo!'"
+    },
+    {
+      "id": "sang-e-bozorg-alamat-e-nazadan",
+      "fa": "سنگ بزرگ علامت نزدن است",
+      "transliteration": "sang-e bozorg alāmat-e nazadan ast",
+      "literal": "A huge stone is a sign of not throwing.",
+      "meaning": "Making grand, unrealistic promises or demands usually means someone has no real intention of acting.",
+      "englishEquivalent": "Big talk, no action.",
+      "example": {
+        "fa": "وعده داد یک‌شبه همه‌چیز را عوض کند؛ سنگ بزرگ علامت نزدن است.",
+        "en": "He promised to change everything overnight; picking up a boulder means you won't throw it."
+      },
+      "themes": [
+        "appearances",
+        "honesty",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Someone who truly means to throw a stone picks up one that fits their hand."
+    },
+    {
+      "id": "sang-dar-jay-e-khod",
+      "fa": "سنگ در جای خود سنگین است",
+      "transliteration": "sang dar jā-ye khod sangin ast",
+      "literal": "A stone is heavy in its own place.",
+      "meaning": "People earn respect and stability when they know their role and stay grounded where they belong.",
+      "englishEquivalent": "Bloom where you are planted. / Dignity comes from staying grounded.",
+      "example": {
+        "fa": "بی‌جهت جایگاهت را رها نکن؛ سنگ در جای خود سنگین است.",
+        "en": "Don't throw away your standing lightly; a stone holds weight in its own place."
+      },
+      "themes": [
+        "humility",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Sangin in Persian means both 'heavy' and 'dignified, composed,' giving the proverb a neat pun."
+    },
+    {
+      "id": "sang-e-moft-gonjeshk-e-moft",
+      "fa": "سنگ مفت، گنجشک مفت",
+      "transliteration": "sang-e moft, gonjeshk-e moft",
+      "literal": "Free stone, free sparrow.",
+      "meaning": "When an attempt costs nothing, there is no harm in trying—you might succeed.",
+      "englishEquivalent": "Nothing ventured, nothing gained. / It doesn't hurt to ask.",
+      "example": {
+        "fa": "درخواست را بفرست، نهایتاً می‌گویند نه؛ سنگ مفت، گنجشک مفت.",
+        "en": "Send the application—at worst they say no; free stone, free sparrow."
+      },
+      "themes": [
+        "humor",
+        "hope",
+        "effort"
+      ],
+      "source": "Folk saying",
+      "note": "Said lightly to encourage taking a low-risk shot at an opportunity."
+    },
+    {
+      "id": "sag-e-zard-baradar-e-shoghal",
+      "fa": "سگ زرد برادر شغال است",
+      "transliteration": "sag-e zard barādar-e shoghāl ast",
+      "literal": "The yellow dog is the jackal's brother.",
+      "meaning": "Two seemingly different people or options are really just as bad as each other.",
+      "englishEquivalent": "Six of one, half a dozen of the other. / Birds of a feather.",
+      "example": {
+        "fa": "فرق زیادی بین این دو پیشنهاد نیست؛ سگ زرد برادر شغال است.",
+        "en": "There isn't much difference between those two offers; the yellow dog is the jackal's brother."
+      },
+      "themes": [
+        "appearances",
+        "humor",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "A sharp folk comparison used when a change of label hides the same old flaw."
+    },
+    {
+      "id": "sir-az-gorosne-khabar-nadarad",
+      "fa": "سیر از گرسنه خبر ندارد، سواره از پیاده",
+      "transliteration": "sir az gorosne khabar nadārad, savāre az piāde",
+      "literal": "The full person knows nothing of the hungry, nor the rider of the one on foot.",
+      "meaning": "People in comfort rarely grasp the daily struggle of those going without.",
+      "englishEquivalent": "Walk a mile in someone else's shoes.",
+      "example": {
+        "fa": "تا خودت در شرایطش نباشی قضاوت نکن؛ سیر از گرسنه خبر ندارد.",
+        "en": "Don't judge until you're in their shoes; the full person doesn't feel the hungry one's ache."
+      },
+      "themes": [
+        "humility",
+        "wisdom",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "A call for empathy across differences in wealth, ease, or privilege."
+    },
+    {
+      "id": "shab-deraz-ast-o-ghalandar",
+      "fa": "شب دراز است و قلندر بیدار",
+      "transliteration": "shab derāz ast-o ghalandar bidār",
+      "literal": "The night is long and the wanderer is awake.",
+      "meaning": "There is still plenty of time ahead; don't rush or assume the story is finished yet.",
+      "englishEquivalent": "The night is still young.",
+      "example": {
+        "fa": "هنوز وقت داریم برای حلش؛ شب دراز است و قلندر بیدار.",
+        "en": "We still have time to sort it out; the night is long and the wanderer is awake."
+      },
+      "themes": [
+        "patience",
+        "hope"
+      ],
+      "source": "Folk saying",
+      "note": "A ghalandar was a free-spirited wandering dervish who kept vigil through the night; here the phrase expresses calm patience."
+    },
+    {
+      "id": "shotor-didi-nadidi",
+      "fa": "شتر دیدی، ندیدی",
+      "transliteration": "shotor didi, nadidi",
+      "literal": "Did you see a camel? You didn't see it.",
+      "meaning": "Keep quiet about what you just witnessed and pretend you noticed nothing.",
+      "englishEquivalent": "Mum's the word. / Keep it under your hat.",
+      "example": {
+        "fa": "این راز بین خودمان بماند؛ شتر دیدی، ندیدی!",
+        "en": "Let's keep this secret between us—if you saw a camel, you didn't see it!"
+      },
+      "themes": [
+        "speech",
+        "humor",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "Often said with a wink when asking a friend for complete discretion."
+    },
+    {
+      "id": "shotor-savari-dolla-dolla",
+      "fa": "شترسواری دولا دولا نمی‌شود",
+      "transliteration": "shotor-savāri dollā dollā nemishavad",
+      "literal": "You cannot ride a camel while hunched over in hiding.",
+      "meaning": "Big, public undertakings cannot be done secretly or half-heartedly; own what you're doing.",
+      "englishEquivalent": "You can't hide an elephant in the room.",
+      "example": {
+        "fa": "اگر وارد این کار بزرگ شدی، آشکارا مسئولیتش را بپذیر؛ شترسواری دولا دولا نمی‌شود.",
+        "en": "If you've taken on a big public role, own it openly; you can't ride a camel crouching down."
+      },
+      "themes": [
+        "appearances",
+        "humor",
+        "honesty"
+      ],
+      "source": "Folk saying",
+      "note": "Even if you crouch on a camel's back, everyone for miles can still see the camel."
+    },
+    {
+      "id": "sabr-o-zafar",
+      "fa": "صبر و ظفر هر دو دوستان قدیم‌اند",
+      "transliteration": "sabr-o zafar har do dustān-e ghadim-and",
+      "literal": "Patience and victory are both old friends.",
+      "meaning": "Steady endurance naturally leads to triumph in the end.",
+      "englishEquivalent": "Patience conquers all.",
+      "example": {
+        "fa": "از مسیر برنگرد؛ صبر و ظفر هر دو دوستان قدیم‌اند.",
+        "en": "Don't turn back; patience and victory are old friends."
+      },
+      "themes": [
+        "patience",
+        "hope",
+        "effort"
+      ],
+      "source": "Hafez",
+      "note": "From a celebrated ghazal by Hafez of Shiraz (14th century), continuing: 'bar asar-e sabr nowbat-e zafar āyad' (in the wake of patience comes the turn of victory)."
+    },
+    {
+      "id": "tabl-e-khali",
+      "fa": "طبل خالی صدای بلند دارد",
+      "transliteration": "tabl-e khāli sedā-ye boland dārad",
+      "literal": "An empty drum makes a loud sound.",
+      "meaning": "People with the least substance or skill often boast the loudest.",
+      "englishEquivalent": "Empty vessels make the most noise.",
+      "example": {
+        "fa": "ادعاهایش زیاد است اما عملش کم؛ طبل خالی صدای بلند دارد.",
+        "en": "He makes big claims with little action; an empty drum sounds loudest."
+      },
+      "themes": [
+        "humility",
+        "speech",
+        "appearances"
+      ],
+      "source": "Folk saying",
+      "note": "A universal image echoed across Persian poetry and bazaar wit."
+    },
+    {
+      "id": "tala-ke-pak-ast",
+      "fa": "طلا که پاک است، چه منتش به خاک است؟",
+      "transliteration": "talā ke pāk ast, che mennatash be khāk ast?",
+      "literal": "Pure gold—what debt does it owe to the dust?",
+      "meaning": "Genuine character and real quality do not lose their value even in humble or difficult circumstances.",
+      "englishEquivalent": "True gold fears no fire.",
+      "example": {
+        "fa": "جایگاه واقعی‌اش با شایعه کم نمی‌شود؛ طلا که پاک است، چه منتش به خاک است.",
+        "en": "Rumors can't diminish her worth; pure gold isn't tarnished by dust."
+      },
+      "themes": [
+        "honesty",
+        "humility",
+        "hope"
+      ],
+      "source": "Folk saying",
+      "note": "Gold stays untarnished even buried in earth, making it a timeless symbol of integrity."
+    },
+    {
+      "id": "aghel-ra-eshare-i",
+      "fa": "عاقل را اشاره‌ای کافی است",
+      "transliteration": "āghel rā eshāre-i kāfi ast",
+      "literal": "For a wise person, a single hint is enough.",
+      "meaning": "Discerning people catch the meaning immediately without needing everything spelled out.",
+      "englishEquivalent": "A nod is as good as a wink.",
+      "example": {
+        "fa": "همین که ابرو بالا انداخت متوجه شد؛ عاقل را اشاره‌ای کافی است.",
+        "en": "As soon as she raised an eyebrow, he understood; a hint is enough for the wise."
+      },
+      "themes": [
+        "wisdom",
+        "speech"
+      ],
+      "source": "Folk saying",
+      "note": "Often said to compliment quick judgment or to wrap up subtle advice."
+    },
+    {
+      "id": "elaj-e-vaghe-e",
+      "fa": "علاج واقعه پیش از وقوع باید کرد",
+      "transliteration": "elāj-e vāghe'e pish az voghu' bāyad kard",
+      "literal": "A misfortune must be treated before it happens.",
+      "meaning": "Preventing a problem early is far easier and wiser than repairing the damage afterward.",
+      "englishEquivalent": "An ounce of prevention is worth a pound of cure.",
+      "example": {
+        "fa": "قبل از زمستان سقف را تعمیر کن؛ علاج واقعه پیش از وقوع باید کرد.",
+        "en": "Fix the roof before winter; treat the mishap before it occurs."
+      },
+      "themes": [
+        "caution",
+        "wisdom"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "A classic line from Saadi's Golestan, frequently cited in planning, engineering, and everyday prudence."
+    },
+    {
+      "id": "felfel-nabin-che-riz-ast",
+      "fa": "فلفل نبین چه ریز است، بشکن ببین چه تیز است",
+      "transliteration": "felfel nabin che riz ast, beshkan bebin che tiz ast",
+      "literal": "Don't look at how tiny the peppercorn is; crack it open and see how sharp it is.",
+      "meaning": "Never underestimate someone or something because of small size or quiet appearance.",
+      "englishEquivalent": "Good things come in small packages. / Small but mighty.",
+      "example": {
+        "fa": "کوچک‌ترین عضو تیم بود اما سخت‌ترین مسئله را حل کرد؛ فلفل نبین چه ریز است، بشکن ببین چه تیز است.",
+        "en": "She was the youngest on the team yet solved the hardest problem; don't judge the pepper by its size."
+      },
+      "themes": [
+        "appearances",
+        "humor",
+        "humility"
+      ],
+      "source": "Folk saying",
+      "note": "A playful rhyme (riz / tiz) celebrating hidden strength and sharp wit."
+    },
+    {
+      "id": "ghadr-e-zar-zargar",
+      "fa": "قدر زر زرگر شناسد، قدر گوهر گوهری",
+      "transliteration": "ghadr-e zar zargar shenāsad, ghadr-e gohar gohari",
+      "literal": "The goldsmith knows the worth of gold; the jeweler knows the worth of a gem.",
+      "meaning": "Only someone with real expertise or taste can truly appreciate skilled craftsmanship.",
+      "englishEquivalent": "It takes one to know one. / Quality recognizes quality.",
+      "example": {
+        "fa": "طرحش را به متخصص نشان بده؛ قدر زر زرگر شناسد، قدر گوهر گوهری.",
+        "en": "Show your design to a specialist; only a goldsmith knows the worth of gold."
+      },
+      "themes": [
+        "wisdom",
+        "appearances"
+      ],
+      "source": "Classical verse",
+      "note": "Often quoted when fine work goes unnoticed by a crowd but is instantly praised by a master."
+    },
+    {
+      "id": "ghadr-e-afiyat",
+      "fa": "قدر عافیت کسی داند که به مصیبتی گرفتار آید",
+      "transliteration": "ghadr-e āfiyat kasi dānad ke be mosibati gereftār āyad",
+      "literal": "Only one who has been caught in hardship truly knows the value of well-being.",
+      "meaning": "We often take health, peace, and stability for granted until we lose them.",
+      "englishEquivalent": "You never miss the water till the well runs dry.",
+      "example": {
+        "fa": "بعد از بهبودی تازه فهمید سلامتی چه نعمتی است؛ قدر عافیت کسی داند که به مصیبتی گرفتار آید.",
+        "en": "Only after recovering did he realize what a gift health is; hardship teaches the worth of peace."
+      },
+      "themes": [
+        "wisdom",
+        "patience",
+        "humility"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "From Saadi's Golestan, story of a king on a ship who calms a panicked passenger by letting him feel the sea."
+    },
+    {
+      "id": "kar-e-emruz-be-farda",
+      "fa": "کار امروز را به فردا مگذار",
+      "transliteration": "kār-e emruz rā be fardā magozār",
+      "literal": "Do not leave today's work for tomorrow.",
+      "meaning": "Procrastination only piles up stress; handle what you can while it is in front of you.",
+      "englishEquivalent": "Never put off till tomorrow what you can do today.",
+      "example": {
+        "fa": "همین الان ایمیل‌ها را جواب بده؛ کار امروز را به فردا مگذار.",
+        "en": "Answer those messages right now; don't leave today's work for tomorrow."
+      },
+      "themes": [
+        "effort",
+        "everyday-life",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "One of the first proverbs Persian schoolchildren learn for building steady habits."
+    },
+    {
+      "id": "kuse-o-rish-pahn",
+      "fa": "کوسه و ریش پهن",
+      "transliteration": "kuse-o rish-e pahn",
+      "literal": "A beardless man with a broad beard.",
+      "meaning": "Wanting two contradictory things at once, or an impossible combination.",
+      "englishEquivalent": "You can't have your cake and eat it too.",
+      "example": {
+        "fa": "هم کار سبک می‌خواهد هم حقوق نجومی؛ کوسه و ریش پهن که نمی‌شود!",
+        "en": "He wants effortless work and an astronomical salary; you can't be beardless with a wide beard!"
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "appearances"
+      ],
+      "source": "Folk saying",
+      "note": "A crisp two-part phrase used whenever someone demands mutually exclusive outcomes."
+    },
+    {
+      "id": "gav-e-pishani-sefid",
+      "fa": "گاو پیشانی‌سفید است",
+      "transliteration": "gāv-e pishāni-sefid ast",
+      "literal": "It is a cow with a white forehead.",
+      "meaning": "Someone or something so conspicuous and well-known that they are immediately recognized anywhere.",
+      "englishEquivalent": "Sticking out like a sore thumb. / Known far and wide.",
+      "example": {
+        "fa": "در این محله همه او را می‌شناسند؛ شده گاو پیشانی‌سفید.",
+        "en": "Everyone in this neighborhood knows him on sight; he's a white-foreheaded cow."
+      },
+      "themes": [
+        "appearances",
+        "humor"
+      ],
+      "source": "Folk saying",
+      "note": "In a dark herd, a cow with a bright white blaze on its forehead could be spotted instantly from across a field."
+    },
+    {
+      "id": "gol-bi-khar-nemishavad",
+      "fa": "گل بی‌خار نمی‌شود",
+      "transliteration": "gol-e bi-khār nemishavad",
+      "literal": "There is no rose without a thorn.",
+      "meaning": "Nothing good or worthwhile comes without some difficulty, flaw, or sacrifice.",
+      "englishEquivalent": "Every rose has its thorn.",
+      "example": {
+        "fa": "هیچ شغلی بی‌دردسر نیست؛ گل بی‌خار نمی‌شود.",
+        "en": "No job is completely hassle-free; there is no rose without a thorn."
+      },
+      "themes": [
+        "patience",
+        "wisdom",
+        "hope"
+      ],
+      "source": "Folk saying",
+      "note": "In Persian, gol without qualification almost always evokes the rose (gol-e sorkh), central to Persian gardens and poetry."
+    },
+    {
+      "id": "gorg-e-baran-dide",
+      "fa": "گرگ باران‌دیده است",
+      "transliteration": "gorg-e bārān-dide ast",
+      "literal": "He is a rain-seasoned wolf.",
+      "meaning": "A battle-tested veteran who has survived enough hardships to stay calm and shrewd under pressure.",
+      "englishEquivalent": "A seasoned veteran. / Not their first rodeo.",
+      "example": {
+        "fa": "نگرانش نباش، در این بازار گرگ باران‌دیده است.",
+        "en": "Don't worry about her; she's a rain-seasoned wolf in this market."
+      },
+      "themes": [
+        "wisdom",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "A wolf that has weathered many storms knows how to read the wind and survive."
+    },
+    {
+      "id": "gandom-az-gandom-beruyad",
+      "fa": "گندم از گندم بروید، جو ز جو",
+      "transliteration": "gandom az gandom beruyad, jow ze jow",
+      "literal": "Wheat grows from wheat, and barley from barley.",
+      "meaning": "Your actions and choices inevitably produce results of the same kind.",
+      "englishEquivalent": "You reap what you sow.",
+      "example": {
+        "fa": "مهربانی بکار تا مهربانی ببینی؛ گندم از گندم بروید، جو ز جو.",
+        "en": "Plant kindness to see kindness; wheat grows from wheat, barley from barley."
+      },
+      "themes": [
+        "wisdom",
+        "honesty",
+        "effort"
+      ],
+      "source": "Classical verse, Rumi",
+      "note": "A famous hemistich from Rumi's Masnavi (13th century), expressing moral cause and effect in farm imagery."
+    },
+    {
+      "id": "loghme-ra-dor-e-sar",
+      "fa": "لقمه را دور سر چرخاندن",
+      "transliteration": "loghme rā dowr-e sar charkhāndan",
+      "literal": "Circling a bite of food around one's head before putting it in the mouth.",
+      "meaning": "Taking a needlessly complicated, roundabout route when a simple direct path exists.",
+      "englishEquivalent": "Going all around the houses. / Making a mountain of simple work.",
+      "example": {
+        "fa": "راه‌حل ساده جلو چشممان است؛ چرا لقمه را دور سرمان بچرخانیم؟",
+        "en": "The simple fix is right in front of us; why circle the bite around our heads?"
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "Pictures someone reaching behind their head to feed themselves instead of lifting the morsel straight to their mouth."
+    },
+    {
+      "id": "mush-dar-surakh-nemiraft",
+      "fa": "موش در سوراخ نمی‌رفت، جارو به دمش می‌بست",
+      "transliteration": "mush dar surākh nemiraft, jāru be domash mibast",
+      "literal": "The mouse couldn't fit into its hole, yet it tied a broom to its tail.",
+      "meaning": "Adding unnecessary extra burdens or complications when you are already struggling with the basics.",
+      "englishEquivalent": "Piling trouble on top of trouble.",
+      "example": {
+        "fa": "وقت کارهای خودش را ندارد، حالا پروژهٔ جدید هم قبول کرده؛ موش در سوراخ نمی‌رفت، جارو به دمش می‌بست!",
+        "en": "He doesn't have time for his own tasks and just took on a new project—like a mouse tying a broom to its tail!"
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "caution"
+      ],
+      "source": "Folk saying",
+      "note": "One of the most vivid comic images in Persian folklore, used whenever someone complicates an already tight squeeze."
+    },
+    {
+      "id": "moshk-an-ast-ke-khod-bebuyad",
+      "fa": "مشک آن است که خود ببوید، نه آنکه عطار بگوید",
+      "transliteration": "moshk ān ast ke khod bebuyad, na ānke attār beguyad",
+      "literal": "True musk is what smells fragrant on its own, not what the perfumer claims about it.",
+      "meaning": "Real merit proves itself through quality and results rather than self-promotion.",
+      "englishEquivalent": "Good wine needs no bush. / Quality speaks for itself.",
+      "example": {
+        "fa": "نیازی به تعریف زیاد نیست؛ مشک آن است که خود ببوید، نه آنکه عطار بگوید.",
+        "en": "No need to oversell it; true musk smells fragrant on its own, without the merchant's sales pitch."
+      },
+      "themes": [
+        "humility",
+        "appearances",
+        "honesty"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "From Saadi's Golestan; the attār was the traditional apothecary and spice-and-perfume seller of the Persian bazaar."
+    },
+    {
+      "id": "mehman-az-mehman",
+      "fa": "مهمان از مهمان خوشش نمی‌آید، صاحب‌خانه از هر دو",
+      "transliteration": "mehmān az mehmān khoshash nemiāyad, sāheb-khāne az har do",
+      "literal": "One guest doesn't like another guest, and the host likes neither of them.",
+      "meaning": "A teasing joke about rivalry for attention and the quiet exhaustion of hosting.",
+      "englishEquivalent": "Two's company, three's a crowd.",
+      "example": {
+        "fa": "تا مهمان دوم رسید همه‌چیز شلوغ شد؛ مهمان از مهمان خوشش نمی‌آید، صاحب‌خانه از هر دو!",
+        "en": "Once the second guest arrived it got crowded; guests eye each other and the host sighs at both!"
+      },
+      "themes": [
+        "humor",
+        "everyday-life",
+        "friendship"
+      ],
+      "source": "Folk saying",
+      "note": "Purely playful—Iranian hospitality (mehmān-navāzi) is famously generous, which makes this cheeky proverb all the funnier."
+    },
+    {
+      "id": "na-sikh-besuzad-na-kabab",
+      "fa": "نه سیخ بسوزد، نه کباب",
+      "transliteration": "na sikh besuzad, na kabāb",
+      "literal": "Let neither the skewer burn nor the kebab.",
+      "meaning": "Finding a balanced compromise where both sides come out unharmed.",
+      "englishEquivalent": "A fair compromise. / Striking the right balance.",
+      "example": {
+        "fa": "طوری تصمیم بگیریم که هر دو طرف راضی باشند؛ نه سیخ بسوزد، نه کباب.",
+        "en": "Let's decide so both sides are satisfied—neither the skewer nor the kebab burns."
+      },
+      "themes": [
+        "wisdom",
+        "everyday-life",
+        "friendship"
+      ],
+      "source": "Folk saying",
+      "note": "Drawn from charcoal grilling, where steady heat cooks the meat cleanly without scorching the iron skewer."
+    },
+    {
+      "id": "na-har-ke-chehre-barafrukht",
+      "fa": "نه هر که چهره برافروخت دلبری داند",
+      "transliteration": "na har ke chehre bar-afrukht delbari dānad",
+      "literal": "Not everyone who brightens their face knows the art of winning hearts.",
+      "meaning": "Outer polish or charm alone does not equal genuine skill, depth, or character.",
+      "englishEquivalent": "All that glitters is not gold.",
+      "example": {
+        "fa": "ظاهر آراسته کافی نیست؛ نه هر که چهره برافروخت دلبری داند.",
+        "en": "A polished exterior isn't enough; not everyone with a bright face knows true artistry."
+      },
+      "themes": [
+        "appearances",
+        "humility",
+        "wisdom"
+      ],
+      "source": "Hafez",
+      "note": "Opening line of a well-known ghazal by Hafez, reminding listeners that true craft runs deeper than surface style."
+    },
+    {
+      "id": "har-che-pul-bedehi",
+      "fa": "هر چه پول بدهی، همان‌قدر آش می‌خوری",
+      "transliteration": "har che pul bedehi, hamān-ghadr āsh mikhori",
+      "literal": "However much money you pay, that much soup you eat.",
+      "meaning": "Quality and results generally match what you are willing to invest in time, care, or money.",
+      "englishEquivalent": "You get what you pay for.",
+      "example": {
+        "fa": "اگر جنس ارزان بخری زود خراب می‌شود؛ هر چه پول بدهی، همان‌قدر آش می‌خوری.",
+        "en": "Buy cheap and it breaks fast; you eat as much soup as you pay for."
+      },
+      "themes": [
+        "everyday-life",
+        "wisdom"
+      ],
+      "source": "Folk saying",
+      "note": "A staple of Persian market bargaining, reminding buyers that cutting corners shows up in the result."
+    },
+    {
+      "id": "ghenaat-tavangari-ast",
+      "fa": "قناعت توانگری است",
+      "transliteration": "ghenā'at tavāngari ast",
+      "literal": "Contentment is wealth.",
+      "meaning": "Being satisfied with enough brings a freedom and richness that endless chasing never buys.",
+      "englishEquivalent": "Contentment is the greatest wealth.",
+      "example": {
+        "fa": "آرامشش از حرص نزدن است؛ قناعت توانگری است.",
+        "en": "His calm comes from not chasing excess; contentment is true wealth."
+      },
+      "themes": [
+        "humility",
+        "wisdom",
+        "everyday-life"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "A recurring theme in Saadi's Golestan, where the contented craftsperson sleeps easier than the anxious monarch."
+    },
+    {
+      "id": "ham-chub-ra-khord",
+      "fa": "هم چوب را خورد، هم پیاز را، هم پول را داد",
+      "transliteration": "ham chub rā khord, ham piyāz rā, ham pul rā dād",
+      "literal": "He took the beating, ate the onions, and still paid the fine.",
+      "meaning": "Suffering every penalty of a bad choice and still ending up paying the full cost.",
+      "englishEquivalent": "Adding insult to injury. / Getting the worst of all worlds.",
+      "example": {
+        "fa": "برای فرار از هزینهٔ کم، هم جریمه شد هم وسیله‌اش خراب شد؛ هم چوب را خورد، هم پیاز را، هم پول را داد.",
+        "en": "Trying to dodge a small fee, he got fined and broke the gear—took the stick, ate the onions, and paid anyway."
+      },
+      "themes": [
+        "humor",
+        "caution",
+        "everyday-life"
+      ],
+      "source": "Folk tale",
+      "note": "From a classic folk tale of a thief offered a choice of eating a sack of raw onions, taking lashes, or paying a fine—he tried each, quit halfway, and ended up enduring all three."
+    },
+    {
+      "id": "yeki-be-nal-yeki-be-mikh",
+      "fa": "یکی به نعل می‌زند، یکی به میخ",
+      "transliteration": "yeki be na'l mizanad, yeki be mikh",
+      "literal": "Striking once on the horseshoe and once on the nail.",
+      "meaning": "Hedging or playing both sides of an argument so as not to commit to either.",
+      "englishEquivalent": "Sitting on the fence. / Running with the hare and hunting with the hounds.",
+      "example": {
+        "fa": "موضع روشنی نمی‌گیرد؛ مدام یکی به نعل می‌زند، یکی به میخ.",
+        "en": "He won't take a clear stance; he keeps tapping once on the horseshoe and once on the nail."
+      },
+      "themes": [
+        "speech",
+        "honesty",
+        "humor"
+      ],
+      "source": "Folk saying",
+      "note": "From the blacksmith's forge, describing someone who tries to please opposing camps at the same time."
+    },
+    {
+      "id": "har-ke-tavus-khahad",
+      "fa": "هر که طاووس خواهد، جور هندوستان کشد",
+      "transliteration": "har ke tāvus khāhad, jowr-e Hendustān keshad",
+      "literal": "Whoever wants the peacock must endure the journey to India.",
+      "meaning": "Ambitious goals require paying the full price in effort, patience, and hardship.",
+      "englishEquivalent": "He who would eat the kernel must crack the nut.",
+      "example": {
+        "fa": "اگر دنبال نتیجهٔ عالی هستی باید سختی‌اش را بپذیری؛ هر که طاووس خواهد، جور هندوستان کشد.",
+        "en": "If you want an extraordinary outcome, accept the hard road; wanting the peacock means enduring the trek to India."
+      },
+      "themes": [
+        "effort",
+        "patience",
+        "wisdom"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "A vivid image from Saadi's Golestan recalling the long overland trade routes between Persia and India."
+    },
+    {
+      "id": "asayesh-e-do-giti",
+      "fa": "آسایش دو گیتی تفسیر این دو حرف است: با دوستان مروت، با دشمنان مدارا",
+      "transliteration": "āsāyesh-e do giti tafsir-e in do harf ast: bā dustān morovvat, bā doshmanān modārā",
+      "literal": "Peace in both worlds comes down to two phrases: generosity with friends, patience with rivals.",
+      "meaning": "A calm, dignified life rests on loyalty to allies and measured restraint toward opponents.",
+      "englishEquivalent": "Kindness to friends, forbearance with foes.",
+      "example": {
+        "fa": "رمز آرامشش در تعامل با مردم ساده است: با دوستان مروت، با دشمنان مدارا.",
+        "en": "Her secret to peace with people is simple: generosity toward friends, restraint with rivals."
+      },
+      "themes": [
+        "friendship",
+        "wisdom",
+        "patience"
+      ],
+      "source": "Hafez",
+      "note": "One of the most frequently quoted couplets of Hafez, prized as a concise philosophy of social harmony."
+    },
+    {
+      "id": "shab-e-tarik-o-bim-e-mowj",
+      "fa": "شب تاریک و بیم موج و گردابی چنین هایل، کجا دانند حال ما سبکباران ساحل‌ها",
+      "transliteration": "shab-e tārik-o bim-e mowj-o gerdābi chenin hāyel, kojā dānand hāl-e mā sabok-bārān-e sāhel-hā",
+      "literal": "A dark night, fear of waves, and so dreadful a whirlpool—how could those resting lightly on the shore know our state?",
+      "meaning": "Observers standing safely on the sidelines rarely understand what people inside a crisis are enduring.",
+      "englishEquivalent": "Easy to criticize from the sidelines.",
+      "example": {
+        "fa": "از بیرون قضاوت کردن آسان است؛ کجا دانند حال ما سبکباران ساحل‌ها.",
+        "en": "It's easy to judge from outside; how could those on the calm shore know the storm?"
+      },
+      "themes": [
+        "humility",
+        "patience",
+        "wisdom"
+      ],
+      "source": "Hafez",
+      "note": "From the opening ghazal of Hafez's Divan, invoked whenever outsiders underestimate a real struggle."
+    },
+    {
+      "id": "beni-adam-aza-ye-yekdigarand",
+      "fa": "بنی‌آدم اعضای یکدیگرند، که در آفرینش ز یک گوهرند",
+      "transliteration": "bani-ādam a'zā-ye yekdigar-and, ke dar āfarinesh ze yek gohar-and",
+      "literal": "Human beings are members of one body, created from one single essence.",
+      "meaning": "All people share a common humanity; when one person suffers, others cannot remain indifferent.",
+      "englishEquivalent": "No man is an island. / We are all in this together.",
+      "example": {
+        "fa": "همدلی اساس جامعه است؛ بنی‌آدم اعضای یکدیگرند.",
+        "en": "Empathy is the foundation of society; human beings are limbs of one body."
+      },
+      "themes": [
+        "friendship",
+        "humility",
+        "wisdom"
+      ],
+      "source": "Saadi, Golestan",
+      "note": "Saadi's most internationally celebrated verse from the Golestan (1258), woven onto a famous carpet at the United Nations."
+    },
+    {
+      "id": "har-kasi-ra-bahr-e-kari",
+      "fa": "هر کسی را بهر کاری ساختند",
+      "transliteration": "har kasi rā bahr-e kāri sākhtand",
+      "literal": "Everyone was made for a particular craft.",
+      "meaning": "Each person has distinct talents and a calling where they thrive best.",
+      "englishEquivalent": "Different strokes for different folks. / To each their own gift.",
+      "example": {
+        "fa": "لازم نیست همه یک مسیر را بروند؛ هر کسی را بهر کاری ساختند.",
+        "en": "Not everyone has to walk the same path; each person is suited to their own craft."
+      },
+      "themes": [
+        "wisdom",
+        "effort",
+        "humility"
+      ],
+      "source": "Classical verse, Rumi",
+      "note": "From Rumi's Masnavi, celebrating diverse abilities rather than forcing everyone into one mold."
+    },
+    {
+      "id": "zemestan-migozarad",
+      "fa": "زمستان می‌گذرد و روسیاهی به زغال می‌ماند",
+      "transliteration": "zemestān migozarad-o ru-siāhi be zoghāl mimānad",
+      "literal": "Winter passes, and only the blackened face remains on the charcoal.",
+      "meaning": "Hard times eventually end, and those who acted selfishly or unkindly during them are left with the shame.",
+      "englishEquivalent": "This too shall pass—and people remember who stood by them.",
+      "example": {
+        "fa": "این روزهای سخت هم تمام می‌شود؛ زمستان می‌گذرد و روسیاهی به زغال می‌ماند.",
+        "en": "These tough days will pass too; winter ends, and the soot stays on the charcoal."
+      },
+      "themes": [
+        "hope",
+        "patience",
+        "honesty"
+      ],
+      "source": "Folk saying",
+      "note": "One of Iran's most famous proverbs of resilience, originally recalling cold winters when charcoal sellers hoarded fuel."
+    },
+    {
+      "id": "sokhani-ke-az-del-barayad",
+      "fa": "سخنی که از دل برآید، لاجرم بر دل نشیند",
+      "transliteration": "sokhani ke az del bar-āyad, lājaram bar del neshinad",
+      "literal": "Words that come from the heart inevitably settle in the heart.",
+      "meaning": "Sincere speech moves people far more than rehearsed flattery or polished rhetoric.",
+      "englishEquivalent": "From the heart, to the heart.",
+      "example": {
+        "fa": "سخنرانی‌اش ساده اما صادقانه بود؛ سخنی که از دل برآید، لاجرم بر دل نشیند.",
+        "en": "Her speech was simple yet sincere; words from the heart land in the heart."
+      },
+      "themes": [
+        "speech",
+        "honesty",
+        "friendship"
+      ],
+      "source": "Classical verse",
+      "note": "A classic Persian literary maxim celebrating authenticity over ornate performance."
+    },
+    {
+      "id": "ba-yek-tir-do-neshan",
+      "fa": "با یک تیر دو نشان زدن",
+      "transliteration": "bā yek tir do neshān zadan",
+      "literal": "Hitting two targets with one arrow.",
+      "meaning": "Accomplishing two useful goals with a single well-planned action.",
+      "englishEquivalent": "Killing two birds with one stone.",
+      "example": {
+        "fa": "با این سفر هم کار اداری را انجام دادیم هم دوستان را دیدیم؛ با یک تیر دو نشان زدیم.",
+        "en": "On this trip we finished the errands and saw our friends—two targets with one arrow."
+      },
+      "themes": [
+        "wisdom",
+        "effort",
+        "everyday-life"
+      ],
+      "source": "Folk saying",
+      "note": "A crisp archery metaphor widely used in everyday Persian for clever efficiency."
     }
   ]
 }

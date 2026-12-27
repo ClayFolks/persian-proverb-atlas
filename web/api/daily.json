@@ -1,23 +1,23 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-27",
   "proverb": {
-    "id": "kuh-be-kuh-nemiresad",
-    "fa": "کوه به کوه نمی‌رسد، آدم به آدم می‌رسد",
-    "transliteration": "kuh be kuh nemiresad, ādam be ādam miresad",
-    "literal": "Mountain does not meet mountain, but person meets person.",
-    "meaning": "People cross paths again, often unexpectedly; said when parting or when paths cross again.",
-    "englishEquivalent": "It's a small world.",
+    "id": "dozd-e-nagerefte",
+    "fa": "دزدِ نگرفته پادشاه است",
+    "transliteration": "dozd-e nagerefte pādeshāh ast",
+    "literal": "A thief who has not been caught is a king.",
+    "meaning": "Someone who has done wrong but has not been found out acts bold and innocent.",
+    "englishEquivalent": "A thief uncaught is as good as a king.",
     "example": {
-      "fa": "فکر نمی‌کردم دوباره ببینمت؛ کوه به کوه نمی‌رسد، آدم به آدم می‌رسد.",
-      "en": "I didn't think I'd see you again; it's a small world."
+      "fa": "طوری رفتار می‌کند انگار هیچ اتفاقی نیفتاده؛ دزدِ نگرفته پادشاه است.",
+      "en": "He acts as if nothing happened; an uncaught thief is a king."
     },
     "themes": [
-      "friendship",
-      "everyday-life",
-      "hope"
+      "honesty",
+      "humor",
+      "wisdom"
     ],
     "source": "Folk saying",
-    "note": "Often said at farewells as a warm hope of meeting again."
+    "note": ""
   },
   "note": "Snapshot generated at build time. The app computes the proverb of the day from the full list, so it stays correct every day."
 }

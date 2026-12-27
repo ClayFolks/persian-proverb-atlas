@@ -14,8 +14,8 @@ const dataset = json("data/proverbs.json");
 const list = dataset.proverbs;
 const themes = json("data/themes.json").themes;
 
-test("dataset has at least 40 valid proverbs", () => {
-  assert.ok(list.length >= 40, "expected >= 40, got " + list.length);
+test("dataset has at least 150 valid proverbs", () => {
+  assert.ok(list.length >= 150, "expected >= 150, got " + list.length);
   assert.deepEqual(core.validateDataset(dataset), []);
   const ids = new Set(themes.map((t) => t.id));
   for (const p of list) for (const t of p.themes) assert.ok(ids.has(t), p.id + " unknown theme " + t);

@@ -1,0 +1,18 @@
+{
+  "id": "dar-khane-agar-kas-ast",
+  "fa": "در خانه اگر کس است، یک حرف بس است",
+  "transliteration": "dar khāne agar kas ast, yek harf bas ast",
+  "literal": "If someone is home, one word is enough.",
+  "meaning": "A perceptive person understands a brief hint; endless lecturing is unnecessary.",
+  "englishEquivalent": "A word to the wise is sufficient.",
+  "example": {
+    "fa": "نیازی به توضیح طولانی نیست؛ در خانه اگر کس است، یک حرف بس است.",
+    "en": "No need for a long speech; if anyone is home, one word is enough."
+  },
+  "themes": [
+    "speech",
+    "wisdom"
+  ],
+  "source": "Folk saying",
+  "note": "Used both to praise quick comprehension and to cut short an over-explained point."
+}

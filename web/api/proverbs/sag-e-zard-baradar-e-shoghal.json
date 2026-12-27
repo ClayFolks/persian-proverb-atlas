@@ -1,0 +1,19 @@
+{
+  "id": "sag-e-zard-baradar-e-shoghal",
+  "fa": "سگ زرد برادر شغال است",
+  "transliteration": "sag-e zard barādar-e shoghāl ast",
+  "literal": "The yellow dog is the jackal's brother.",
+  "meaning": "Two seemingly different people or options are really just as bad as each other.",
+  "englishEquivalent": "Six of one, half a dozen of the other. / Birds of a feather.",
+  "example": {
+    "fa": "فرق زیادی بین این دو پیشنهاد نیست؛ سگ زرد برادر شغال است.",
+    "en": "There isn't much difference between those two offers; the yellow dog is the jackal's brother."
+  },
+  "themes": [
+    "appearances",
+    "humor",
+    "caution"
+  ],
+  "source": "Folk saying",
+  "note": "A sharp folk comparison used when a change of label hides the same old flaw."
+}

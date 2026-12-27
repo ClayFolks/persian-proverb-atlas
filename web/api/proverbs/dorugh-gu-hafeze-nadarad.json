@@ -1,0 +1,19 @@
+{
+  "id": "dorugh-gu-hafeze-nadarad",
+  "fa": "دروغگو حافظه ندارد",
+  "transliteration": "dorugh-gu hāfeze nadārad",
+  "literal": "A liar has no memory.",
+  "meaning": "Fabrications eventually contradict each other because it is hard to remember every invented detail.",
+  "englishEquivalent": "A liar needs a good memory.",
+  "example": {
+    "fa": "دیروز داستان دیگری گفت و امروز یادش رفت؛ دروغگو حافظه ندارد.",
+    "en": "Yesterday he told a different story and today he forgot; a liar has no memory."
+  },
+  "themes": [
+    "honesty",
+    "speech",
+    "wisdom"
+  ],
+  "source": "Folk saying",
+  "note": "A sharp reminder that truthfulness is far simpler to maintain than deception."
+}
