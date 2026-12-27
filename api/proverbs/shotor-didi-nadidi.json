@@ -1,0 +1,19 @@
+{
+  "id": "shotor-didi-nadidi",
+  "fa": "شتر دیدی، ندیدی",
+  "transliteration": "shotor didi, nadidi",
+  "literal": "Did you see a camel? You didn't see it.",
+  "meaning": "Keep quiet about what you just witnessed and pretend you noticed nothing.",
+  "englishEquivalent": "Mum's the word. / Keep it under your hat.",
+  "example": {
+    "fa": "این راز بین خودمان بماند؛ شتر دیدی، ندیدی!",
+    "en": "Let's keep this secret between us—if you saw a camel, you didn't see it!"
+  },
+  "themes": [
+    "speech",
+    "humor",
+    "caution"
+  ],
+  "source": "Folk saying",
+  "note": "Often said with a wink when asking a friend for complete discretion."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "boz-dar-gham-e-jan",
+  "fa": "بز در غم جان است و قصاب در پی پیه",
+  "transliteration": "boz dar gham-e jān ast-o ghassāb dar pey-e pih",
+  "literal": "The goat is worried for its life while the butcher is looking for fat.",
+  "meaning": "Two people in the same situation can have completely mismatched priorities.",
+  "englishEquivalent": "What's play to one is life and death to another.",
+  "example": {
+    "fa": "ما نگران ماندن تیم بودیم و او فقط به ظاهر اسلایدها فکر می‌کرد؛ بز در غم جان است و قصاب در پی پیه.",
+    "en": "We were trying to save the team while he obsessed over slide fonts; the goat fears for its life while the butcher checks the fat."
+  },
+  "themes": [
+    "humor",
+    "everyday-life",
+    "wisdom"
+  ],
+  "source": "Folk saying",
+  "note": "Used with dark humor when someone focuses on a trivial benefit during someone else's crisis."
+}

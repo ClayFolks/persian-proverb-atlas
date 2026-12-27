@@ -1,0 +1,18 @@
+{
+  "id": "ab-az-sarcheshme-gel-alud",
+  "fa": "آب از سرچشمه گل‌آلود است",
+  "transliteration": "āb az sarcheshme gel-ālud ast",
+  "literal": "The water is muddy from the source.",
+  "meaning": "The problem starts at the very top, so fixing surface details won't solve it.",
+  "englishEquivalent": "A fish rots from the head down.",
+  "example": {
+    "fa": "تقصیر کارمندان نیست؛ آب از سرچشمه گل‌آلود است.",
+    "en": "It's not the staff's fault; the water is muddy from the spring."
+  },
+  "themes": [
+    "wisdom",
+    "honesty"
+  ],
+  "source": "Folk saying",
+  "note": "Used when leadership or foundational design is the true cause of ongoing trouble."
+}

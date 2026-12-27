@@ -1,6 +1,6 @@
 // Made by Farbod Yekta.
 // Offline cache for the Persian Proverb Atlas PWA: app shell cache-first, JSON network-first.
-const VERSION = "persian-proverb-atlas-v4-studio";
+const VERSION = "persian-proverb-atlas-v5-studio-150";
 const SHELL = [
   "./",
   "index.html",

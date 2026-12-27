@@ -1,0 +1,19 @@
+{
+  "id": "harf-e-rast-az-bache",
+  "fa": "حرف راست را باید از بچه شنید",
+  "transliteration": "harf-e rāst rā bāyad az bache shenid",
+  "literal": "You should hear the honest truth from a child.",
+  "meaning": "Children speak candidly before they learn social flattery or strategic silence.",
+  "englishEquivalent": "Out of the mouths of babes.",
+  "example": {
+    "fa": "بچه بی‌ملاحظه گفت غذا شور است؛ حرف راست را باید از بچه شنید.",
+    "en": "The child blurted out that the food was salty; you hear the truth from a child."
+  },
+  "themes": [
+    "honesty",
+    "speech",
+    "humor"
+  ],
+  "source": "Folk saying",
+  "note": "Usually quoted with a laugh after a child breaks polite adult pretense."
+}

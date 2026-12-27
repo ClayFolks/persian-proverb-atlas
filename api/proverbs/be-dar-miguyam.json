@@ -1,0 +1,19 @@
+{
+  "id": "be-dar-miguyam",
+  "fa": "به در می‌گویم که دیوار بشنود",
+  "transliteration": "be dar miguyam ke divār beshnavad",
+  "literal": "I am speaking to the door so that the wall will hear.",
+  "meaning": "Addressing a remark to one person while really intending it for someone else within earshot.",
+  "englishEquivalent": "A hint aimed over someone's shoulder.",
+  "example": {
+    "fa": "پدرش با من حرف می‌زد اما منظورش برادرم بود؛ به در می‌گفت که دیوار بشنود.",
+    "en": "His father was talking to me, though he meant my brother—speaking to the door so the wall would hear."
+  },
+  "themes": [
+    "speech",
+    "humor",
+    "everyday-life"
+  ],
+  "source": "Folk saying",
+  "note": "Captures the indirectness of Persian social politeness (ta'ārof), where hints often replace blunt confrontation."
+}

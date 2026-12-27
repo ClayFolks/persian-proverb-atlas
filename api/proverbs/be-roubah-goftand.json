@@ -1,0 +1,19 @@
+{
+  "id": "be-roubah-goftand",
+  "fa": "به روباه گفتند شاهدت کیست، گفت دمم",
+  "transliteration": "be rubāh goftand shāhedat kist, goft domam",
+  "literal": "They asked the fox, 'Who is your witness?' It said, 'My tail.'",
+  "meaning": "Calling on a biased ally or yourself to vouch for your own claim proves nothing.",
+  "englishEquivalent": "Asking the fox to vouch for the fox.",
+  "example": {
+    "fa": "برای دفاع از خودش فقط حرف شریکش را آورد؛ به روباه گفتند شاهدت کیست، گفت دمم.",
+    "en": "To defend himself he only cited his own partner; the fox's witness is its own tail."
+  },
+  "themes": [
+    "humor",
+    "honesty",
+    "appearances"
+  ],
+  "source": "Folk saying",
+  "note": "A favorite courtroom and everyday quip when someone offers an obviously self-serving endorsement."
+}

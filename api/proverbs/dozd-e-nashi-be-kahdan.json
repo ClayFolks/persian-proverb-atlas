@@ -1,0 +1,18 @@
+{
+  "id": "dozd-e-nashi-be-kahdan",
+  "fa": "دزد ناشی به کاهدان می‌زند",
+  "transliteration": "dozd-e nāshi be kāhdān mizanad",
+  "literal": "A clumsy thief breaks into the hayloft.",
+  "meaning": "An inexperienced schemer goes after the wrong target and gets nothing for the risk.",
+  "englishEquivalent": "Barking up the wrong tree.",
+  "example": {
+    "fa": "فکر کرد رمز مهمی پیدا کرده، در حالی که فایل نمونه بود؛ دزد ناشی به کاهدان می‌زند.",
+    "en": "He thought he found a secret file when it was just a sample; an amateur thief raids the hayloft."
+  },
+  "themes": [
+    "humor",
+    "caution"
+  ],
+  "source": "Folk saying",
+  "note": "In village compounds, breaking into the straw barn instead of the storeroom was the height of amateurishness."
+}

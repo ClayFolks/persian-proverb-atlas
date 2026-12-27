@@ -1,0 +1,19 @@
+{
+  "id": "gol-bi-khar-nemishavad",
+  "fa": "گل بی‌خار نمی‌شود",
+  "transliteration": "gol-e bi-khār nemishavad",
+  "literal": "There is no rose without a thorn.",
+  "meaning": "Nothing good or worthwhile comes without some difficulty, flaw, or sacrifice.",
+  "englishEquivalent": "Every rose has its thorn.",
+  "example": {
+    "fa": "هیچ شغلی بی‌دردسر نیست؛ گل بی‌خار نمی‌شود.",
+    "en": "No job is completely hassle-free; there is no rose without a thorn."
+  },
+  "themes": [
+    "patience",
+    "wisdom",
+    "hope"
+  ],
+  "source": "Folk saying",
+  "note": "In Persian, gol without qualification almost always evokes the rose (gol-e sorkh), central to Persian gardens and poetry."
+}
